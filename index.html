@@ -22,331 +22,119 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <style id="app-css">
-/* Layout: App-artig. Start = Frage, Suche, Kategorie-Kacheln, Foto-Karten im Raster, Tab-Leiste unten.
-   Rezept = Bild-Kopf, darüberliegendes Blatt mit Zutaten und Schritten, fixierter Kochmodus-Button. */
+/* Pinch · Entwurf A „Studio“
+   Konstantins Regeln (Systemschrift, Weiß/Schwarz, Blau #0000ff für alles Antippbare, Limette nur für Favoriten und Timer,
+   schwebende Glasleisten), ausgeführt mit fester Schrift- und Abstandsskala, randlosen Fotos und weicher Federbewegung.
+   Skala: Schrift 12 · 13 · 15 · 17 · 20 · 24 · 28 · 34 · 48–72; Abstände 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64; Radien 12 · 16 · 22 · 28. */
 :root{
-  --bg:#ffffff;--tile:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#e8e8ed;--line-strong:#d2d2d7;
-  --accent:#0000ff;--accent-text:#0000ff;--on-accent:#ffffff;--tint:#e5e5ff;
-  --accent2:#c8ff00;--on-accent2:#000000;   /* zweite Farbe: nur für Favoriten und laufende Timer, immer als Fläche mit schwarzem Inhalt */
-  --bar:#ffffff3d;--glass:blur(9px) saturate(180%) brightness(1.06);--glass-edge:#ffffffb3;--glass-shine:#ffffffd9;--glass-shadow:#1c1b1f24;--glass-pill:#1c1b1f12;--glass-solid:#ffffffe6;--float:#ffffff;--float-ink:#1c1b1f;--shadow:#1c1b1f14;--backdrop:#1c1b1f8c;--danger:#c4332b;
-  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;
-  --gutter:clamp(16px,4vw,40px);
+  --bg:#ffffff;--tile:#f5f5f7;--tile-2:#ebebf0;--ink:#1d1d1f;--muted:#6e6e73;--faint:#aeaeb2;--line:#e5e5ea;--line-strong:#d2d2d7;
+  --accent:#0000ff;--accent-text:#0000ff;--on-accent:#ffffff;--tint:#ebebff;
+  --accent2:#c8ff00;--on-accent2:#000000;   /* zweite Farbe: nur Favoriten und Timer, immer als Fläche mit schwarzem Inhalt */
+  --bar:#ffffffd1;--glass:blur(14px) saturate(190%) brightness(1.05);--glass-edge:#ffffffb3;--glass-shine:#ffffffd9;--glass-shadow:#1c1b1f1f;--glass-pill:#1c1b1f12;--glass-solid:#ffffffeb;
+  --float:#ffffff;--float-ink:#1d1d1f;--shadow:#1c1b1f14;--backdrop:#1c1b1f66;--danger:#d70015;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter','Helvetica Neue',Arial,sans-serif;
+  --gutter:clamp(16px,4vw,48px);
+  --r-s:12px;--r-m:16px;--r-l:22px;--r-xl:28px;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --spring:cubic-bezier(.32,.72,0,1);
 }
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.9%,1)}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#000000;--tile:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--line-strong:#48484a;
-  --accent:#0000ff;--accent-text:#8c8cff;--on-accent:#ffffff;--tint:#0d0d40;
-  --bar:#2c2c2e3d;--glass:blur(9px) saturate(180%) brightness(.8);--glass-edge:#ffffff26;--glass-shine:#ffffff29;--glass-shadow:#00000099;--glass-pill:#ffffff1f;--glass-solid:#1c1c1ee6;--float:#1c1c1e;--float-ink:#f5f5f7;--shadow:#00000080;--backdrop:#000000b3;--danger:#ff6961;color-scheme:dark}}
+  --bg:#000000;--tile:#1c1c1e;--tile-2:#2c2c2e;--ink:#f5f5f7;--muted:#98989d;--faint:#636366;--line:#2c2c2e;--line-strong:#48484a;
+  --accent:#0000ff;--accent-text:#8c8cff;--on-accent:#ffffff;--tint:#14144a;
+  --bar:#1c1c1ed9;--glass:blur(14px) saturate(180%) brightness(.8);--glass-edge:#ffffff24;--glass-shine:#ffffff24;--glass-shadow:#00000099;--glass-pill:#ffffff1f;--glass-solid:#2c2c2eeb;
+  --float:#1c1c1e;--float-ink:#f5f5f7;--shadow:#00000080;--backdrop:#000000b3;--danger:#ff6961;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#000000;--tile:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--line-strong:#48484a;
-  --accent:#0000ff;--accent-text:#8c8cff;--on-accent:#ffffff;--tint:#0d0d40;
-  --bar:#2c2c2e3d;--glass:blur(9px) saturate(180%) brightness(.8);--glass-edge:#ffffff26;--glass-shine:#ffffff29;--glass-shadow:#00000099;--glass-pill:#ffffff1f;--glass-solid:#1c1c1ee6;--float:#1c1c1e;--float-ink:#f5f5f7;--shadow:#00000080;--backdrop:#000000b3;--danger:#ff6961;color-scheme:dark}
+  --bg:#000000;--tile:#1c1c1e;--tile-2:#2c2c2e;--ink:#f5f5f7;--muted:#98989d;--faint:#636366;--line:#2c2c2e;--line-strong:#48484a;
+  --accent:#0000ff;--accent-text:#8c8cff;--on-accent:#ffffff;--tint:#14144a;
+  --bar:#1c1c1ed9;--glass:blur(14px) saturate(180%) brightness(.8);--glass-edge:#ffffff24;--glass-shine:#ffffff24;--glass-shadow:#00000099;--glass-pill:#ffffff1f;--glass-solid:#2c2c2eeb;
+  --float:#1c1c1e;--float-ink:#f5f5f7;--shadow:#00000080;--backdrop:#000000b3;--danger:#ff6961;color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 ::selection{background:var(--accent2);color:var(--on-accent2)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.47;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
 h1,h2,h3{text-wrap:balance}
-h1{font-weight:700;font-size:clamp(30px,6.4vw,56px);line-height:1.08;letter-spacing:-.028em;margin:0 0 20px}
-h1 em{font-style:normal;color:var(--accent-text)}
-h2{font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.022em;margin:0}
-.wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--gutter)}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-weight:700;font-size:clamp(34px,7vw,56px);line-height:1.06;letter-spacing:-.034em;margin:0 0 20px}
+h2{font-weight:700;font-size:24px;line-height:1.17;letter-spacing:-.026em;margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.eyebrow{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
 .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;letter-spacing:-.02em;white-space:nowrap;transition:transform .35s var(--spring),background-color .2s ease,color .2s ease}
+.btn:active:not(:disabled){transform:scale(.96)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
-.btn.ghost{background:var(--tile)}
+.btn.ghost{background:var(--tile);color:var(--ink)}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px;cursor:pointer}
+@media(hover:hover){.btn.primary:hover:not(:disabled){background:#2a2aff}.btn.ghost:hover:not(:disabled){background:var(--tile-2)}}
 
-/* Kopf und Navigation */
-/* Leiste oben: immer da, Milchglas mit feiner Linie; über dem Rezeptfoto zunächst durchsichtig mit runden Knöpfen */
-/* Flüssiges Glas: die Leiste schwebt als abgerundete, stark durchscheinende Kapsel mit heller Kante über dem Inhalt */
+/* ---------- Leisten: schwebendes Glas ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top,0px) + 8px) calc(var(--gutter) - 8px) 0;pointer-events:none}
-.nav-in{pointer-events:auto;max-width:calc(1120px - 2*var(--gutter) + 16px);height:52px;margin-inline:auto;padding:0 6px 0 12px;display:flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:26px;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
-.nav.glass .nav-in,.nav:not(.glass) .nav-icon,.nav:not(.glass) .nav-back{background:var(--bar);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 8px 28px var(--glass-shadow),inset 0 1px 0 var(--glass-shine)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav.glass .nav-in,.nav:not(.glass) .nav-icon,.nav:not(.glass) .nav-back{background:var(--bg)}}
-/* Über dem Rezeptfoto: fast deckende Knöpfe mit dunklem Symbol, damit sie auf jedem Bild gut erkennbar sind */
-.nav:not(.glass) .nav-icon,.nav:not(.glass) .nav-back{background:var(--glass-solid);box-shadow:0 4px 16px #00000033,inset 0 1px 0 var(--glass-shine)}
+.nav-in{pointer-events:auto;max-width:calc(1180px - 2*var(--gutter) + 16px);height:52px;margin-inline:auto;padding:0 6px 0 12px;display:flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:26px;transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.nav.glass .nav-in,.nav:not(.glass) .nav-icon,.nav:not(.glass) .nav-back,.nav:not(.glass) .nav-lang{background:var(--bar);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 8px 30px var(--glass-shadow),inset 0 1px 0 var(--glass-shine)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav.glass .nav-in{background:var(--bg)}}
+/* Über dem Foto: fast deckende Knöpfe mit dunklem Symbol, auf jedem Bild gut erkennbar */
+.nav:not(.glass) .nav-icon,.nav:not(.glass) .nav-back,.nav:not(.glass) .nav-lang{background:var(--glass-solid);box-shadow:0 4px 18px #00000038,inset 0 1px 0 var(--glass-shine)}
 .nav:not(.glass) .nav-in{padding-inline:6px}
-.nav-brand{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:22px;letter-spacing:-.04em}
+.nav-brand{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:22px;letter-spacing:-.045em;color:var(--ink)}
 .nav-brand svg{display:block}
-.nav-back{display:none;align-items:center;gap:2px;height:40px;margin-left:-8px;padding-right:10px;border-radius:999px;font-size:17px;font-weight:500;color:var(--ink);flex:none}
+.nav-back{display:none;align-items:center;gap:2px;height:40px;margin-left:-8px;padding-right:12px;border-radius:999px;font-size:17px;font-weight:500;color:var(--accent-text);flex:none}
 .nav-back span{display:none}
-.nav-title{flex:1;min-width:0;height:44px;padding:0 4px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.022em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.nav:not(.glass) .nav-back{color:var(--ink)}
+.nav-title{flex:1;min-width:0;height:44px;padding:0 4px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.022em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .45s var(--spring);pointer-events:none}
 .nav.scrolled .nav-title{opacity:1;transform:none;pointer-events:auto}
 .nav-right{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
-.nav-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.nav-icon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background-color .2s ease,transform .35s var(--spring)}
+.nav-icon:active{transform:scale(.9)}
 .nav:not(.glass) .nav-back{width:40px;margin-left:0;padding:0;justify-content:center}
-/* Sprachumschalter in der Leiste */
-.nav-lang{position:relative;display:flex;align-items:center;gap:2px;height:34px;padding:3px;border-radius:999px;background:var(--glass-pill);font-size:12.5px;font-weight:600;letter-spacing:.02em;flex:none}
+.nav-lang{position:relative;display:flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;background:var(--glass-pill);border:1px solid transparent;font-size:12px;font-weight:600;letter-spacing:0;flex:none}
 .nav-lang::after{content:"";position:absolute;inset:-5px}
-.nav-lang span{display:grid;place-items:center;min-width:31px;height:28px;border-radius:999px;color:var(--muted);transition:background-color .2s ease,color .2s ease}
+.nav-lang span{display:grid;place-items:center;min-width:32px;height:28px;border-radius:999px;color:var(--muted);transition:background-color .25s ease,color .25s ease}
 .nav-lang span.on{background:var(--accent);color:var(--on-accent)}
 body.on-detail .nav-lang{display:none}
 .nav-up{display:none}
 .nav.scrolled .nav-up{display:grid}
-.nav-link{display:none;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--muted)}
+.nav-link{display:none;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s ease,background-color .2s ease}
 .nav-link[aria-current="page"]{color:var(--accent-text);font-weight:600}
 .nav-pill{display:none;align-items:center;gap:6px;min-height:34px;margin-left:6px;padding:0 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600;white-space:nowrap}
 body.on-detail .nav-brand,body.on-detail .nav-link,body.on-detail .nav-new{display:none}
 body.on-detail .nav-back{display:inline-flex}
 body:not(.on-detail) .nav-fav,body:not(.on-detail) .nav-edit,body:not(.on-detail) .nav-cook{display:none}
-@media(hover:hover){.nav.glass .nav-icon:hover,.nav.glass .nav-back:hover,.nav-link:hover{background:var(--tile)}}
-.tabs{position:fixed;left:calc(var(--gutter) - 8px);right:calc(var(--gutter) - 8px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 8px));z-index:20;max-width:420px;height:64px;margin-inline:auto;padding:5px;display:flex;gap:4px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 8px 28px var(--glass-shadow),inset 0 1px 0 var(--glass-shine)}
-.tabs button{flex:1;min-width:0;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--ink);opacity:.72;transition:background .25s ease,opacity .25s ease}
-.tabs button[aria-current="page"]{opacity:1;font-weight:700;background:var(--glass-pill)}
-.tabs button[aria-current="page"] svg{color:var(--accent);fill:var(--accent)}
+@media(hover:hover){.nav.glass .nav-icon:hover,.nav.glass .nav-back:hover,.nav-link:hover{background:var(--glass-pill)}}
+.tabs{position:fixed;left:calc(var(--gutter) - 4px);right:calc(var(--gutter) - 4px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 6px));z-index:20;max-width:420px;height:64px;margin-inline:auto;padding:5px;display:flex;gap:4px;border-radius:32px;background:var(--bar);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--glass-edge);box-shadow:0 10px 34px var(--glass-shadow),inset 0 1px 0 var(--glass-shine)}
+.tabs button{position:relative;flex:1;min-width:0;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink);opacity:.7;transition:background-color .3s ease,opacity .3s ease,transform .35s var(--spring)}
+.tabs button:active{transform:scale(.94)}
+.tabs button[aria-current="page"]{opacity:1;background:var(--glass-pill)}
+.tabs button[aria-current="page"] svg{color:var(--accent-text);fill:var(--accent-text)}
 .tabs button[data-tab="fav"][aria-current="page"] svg{color:var(--ink);fill:var(--accent2)}
-main{padding-top:68px;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+main{padding-top:68px;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 body.on-detail .tabs{display:none}
 body.on-detail main{padding-top:0;padding-bottom:0}
 .foot{display:none}
 
-/* Start */
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.home{padding-top:12px}
-.search{display:flex;align-items:center;gap:10px;height:54px;padding:0 6px 0 18px;max-width:560px;background:var(--bg);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 20px var(--shadow);color:var(--muted)}
-.search:focus-within{border-color:var(--accent)}
-.search>svg{color:var(--accent-text)}
-.search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:inherit;font-size:15px;color:var(--ink)}
+/* ---------- Übersicht ---------- */
+.home{padding-top:8px}
+.search-row{display:flex;align-items:center;gap:10px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:50px;padding:0 6px 0 16px;background:var(--tile);border:1px solid transparent;border-radius:999px;color:var(--muted);transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.search:focus-within{background:var(--bg);border-color:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.search>svg{flex:none;color:var(--accent-text)}
+.search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font:inherit;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
 .search input::placeholder{color:var(--muted)}
 .search input::-webkit-search-cancel-button{display:none}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 14px}
-.count{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-/* Kategorien: große Textreiter direkt über der Liste. Der gewählte Reiter ist zugleich die Überschrift der Liste;
-   darunter eine kleine Zeile mit Anzahl und weiteren Eingrenzungen, dann die Küchen-Kapseln. */
-.cats{overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--gutter);margin:26px calc(-1*var(--gutter)) 0;padding:0 var(--gutter);-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 44px),transparent)}
-.cats::-webkit-scrollbar{display:none}
-.cats-in{display:flex;align-items:baseline;gap:22px;width:max-content;padding-right:24px}
-.list-info{margin:2px 0 14px;font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-/* Küchen-Filter: Kapseln mit Symbol direkt über der Rezeptliste; die gewählte Küche ist blau getönt */
-.chips{overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--gutter);margin:-2px calc(-1*var(--gutter)) 18px;padding:2px var(--gutter);-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent)}
-.chips::-webkit-scrollbar{display:none}
-.chips-in{display:flex;flex-wrap:wrap;gap:8px;width:max-content}
-.chips .brk{flex-basis:100%;height:0}
-.chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 11px;border-radius:999px;background:var(--tile);font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;transition:background-color .2s ease,color .2s ease,transform .15s ease}
-.chip::after{content:"";position:absolute;inset:-4px 0}
-.chip svg{flex:none;color:var(--muted);transition:color .2s ease}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
-.chip[aria-pressed="true"] svg{color:var(--on-accent)}
-@media(hover:hover){.chip:not([aria-pressed="true"]):hover{background:var(--line)}}
-/* Küchen-Label im Foto der Rezeptkarte, unten links */
-.badge.kitchen{top:auto;bottom:8px;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:4px 10px 4px 7px}
-.badge.kitchen{background:var(--float);color:var(--accent-text)}
-.badge.kitchen svg{flex:none}
-.badge.kitchen span{overflow:hidden;text-overflow:ellipsis}
-.badge.kitchen.has-short .k-full{display:none}
-.cat{position:relative;flex:none;min-height:44px;font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.028em;white-space:nowrap;color:var(--muted);opacity:.5;transition:color .2s ease,opacity .2s ease}
-.cat[aria-pressed="true"]{color:var(--accent-text);font-weight:700;opacity:1}
-@media(hover:hover){.cat:not([aria-pressed="true"]):hover{opacity:.85}}
-
-.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{position:relative;background:var(--tile);border-radius:24px;transition:transform .2s,box-shadow .2s}
-@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}}
-.card-link{display:flex;flex-direction:column;height:100%;padding:8px;border-radius:24px}
-.media{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--tint);color:var(--accent-text);display:grid;place-items:center}
-.media img{display:block;width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;left:8px;top:8px;background:var(--accent);color:var(--on-accent);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.card-text{display:flex;flex-direction:column;flex:1;min-width:0;padding:12px 8px 10px}
-.card h3{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.022em;margin:2px 0 6px;hyphens:auto;overflow-wrap:anywhere;text-wrap:pretty}
-.card-meta{display:flex;flex-wrap:wrap;gap:0 12px;margin:auto 0 0;font-size:13px;font-weight:400;color:var(--muted)}
-.card-meta span{white-space:nowrap}
-.heart{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:var(--float);color:var(--float-ink);display:grid;place-items:center;box-shadow:0 2px 8px var(--shadow)}
-.heart::after{content:"";position:absolute;inset:-4px}
-.heart[aria-pressed="true"],.nav .nav-icon.nav-fav[aria-pressed="true"]{background:var(--accent2);color:var(--on-accent2);border-color:transparent}
-.heart[aria-pressed="true"] svg,.nav-icon[aria-pressed="true"] svg{fill:currentColor}
-.empty{grid-column:1/-1;text-align:center;padding:40px 16px;background:var(--tile);border-radius:24px}
-.empty h3{font-size:18px;font-weight:700;margin:0 0 6px}
-.empty p{color:var(--muted);font-size:14px;margin:0 0 18px}
-
-/* Rezept */
-.hero{position:relative;width:100%;aspect-ratio:5/4;max-height:58vh;overflow:hidden;background:var(--tint);color:var(--accent-text);display:grid;place-items:center}
-.hero.blank{aspect-ratio:2/1}
-.hero img{display:block;width:100%;height:100%;object-fit:cover}
-.sheet{position:relative;margin-top:-24px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px var(--gutter) 8px}
-.d-info h1{font-size:clamp(30px,5vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.028em;margin:6px 0 12px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:500}
-.facts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.facts svg{color:var(--accent-text)}
-.d-tag{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:60ch}
-.d-cook{display:none}
-.ings{margin-top:28px;min-width:0}
-.ings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--tile);border-radius:16px;margin-bottom:12px}
-.seg button{flex:1 1 auto;min-height:40px;padding:0 12px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.stepper{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:999px;padding:2px}
-.stepper button{width:40px;height:40px;border-radius:50%;font-size:20px;line-height:1}
-.stepper input{width:36px;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:inherit;-moz-appearance:textfield;appearance:textfield;font-variant-numeric:tabular-nums}
-.stepper input::-webkit-inner-spin-button{display:none}
-.basis{font-size:12.5px;color:var(--muted);margin:0 0 6px}
-.ing{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);font-size:16px;font-weight:400;cursor:pointer}
-.ing input{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.5px solid var(--line-strong);border-radius:50%;background:transparent center/15px no-repeat;cursor:pointer}
-.ing input:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-.ing-name{flex:1;min-width:0}
-.ing-name small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
-.amount{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-.ing:has(input:checked) .ing-name,.ing:has(input:checked) .amount{color:var(--muted);text-decoration:line-through}
-.steps{margin-top:32px;min-width:0}
-.steps h2{margin-bottom:6px}
-.step-list{list-style:none;margin:0;padding:0}
-.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
-.step:first-child{border-top:0}
-.step-n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);color:var(--muted);display:grid;place-items:center;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.step p{margin:2px 0 0;font-size:15.5px;line-height:1.55;max-width:62ch}
-.note{background:var(--tint);border-radius:18px;padding:14px 16px;font-size:14px;margin-top:16px;max-width:62ch}
-.fine{font-size:12.5px;color:var(--muted);margin:14px 0 0;max-width:62ch}
-.browse{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
-.browse a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;font-weight:600;max-width:48%}
-.browse a:last-child{margin-left:auto;text-align:right}
-.cta-bar{position:sticky;bottom:0;z-index:5;padding:20px var(--gutter) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 72%,transparent)}
-.cta-bar .btn{width:100%}
-
-/* Kochmodus */
-dialog{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none}
-dialog::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#cook-content{height:100%}
-.cook{height:100%;display:flex;flex-direction:column}
-.cook-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px}
-/* Schließen-Knopf in Kochmodus und Formular: runder, gefüllter Knopf mit kräftigem Kreuz, bündig mit dem Inhalt */
-.cook-top .icon-btn,.ed-top .icon-btn{position:relative;width:40px;height:40px;background:var(--tile);color:var(--ink);transition:background-color .2s ease,transform .15s ease}
-.cook-top .icon-btn::after,.ed-top .icon-btn::after{content:"";position:absolute;inset:-4px}
-.cook-top .icon-btn svg,.ed-top .icon-btn svg{width:17px;height:17px;stroke-width:2.6}
-.cook-top .icon-btn:active,.ed-top .icon-btn:active{transform:scale(.94)}
-@media(hover:hover){.cook-top .icon-btn:hover,.ed-top .icon-btn:hover{background:var(--line)}}
-.cook-title{font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cook-count{font-size:17px;font-weight:600;color:var(--accent-text);font-variant-numeric:tabular-nums}
-.cook-prog{height:3px;background:var(--line)}
-.cook-prog div{height:100%;background:var(--accent);transition:width .25s}
-.cook-list{flex:1;overflow:auto;list-style:none;margin:0;padding:4px 20px 24px}
-.cook-list li+li{border-top:1px solid var(--line)}
-.cook-step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;width:100%;padding:16px 0;text-align:left;color:var(--muted);cursor:pointer;-webkit-user-select:none;user-select:none}
-.cook-step .n{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.cook-step .b{display:block;min-width:0}
-.cook-step .t{display:block;margin-top:4px;font-size:15.5px;line-height:1.5}
-.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.use{max-width:100%;font-size:13px;line-height:1.3;padding:5px 10px;border-radius:14px;background:var(--tile);color:var(--muted)}
-.use b{font-weight:600;font-variant-numeric:tabular-nums}
-.cook-step.on .use{background:var(--tint);color:var(--ink);font-size:15px;padding:7px 12px}
-.cook-tabs{margin:12px 16px 4px}
-.cook-ings{flex:1;overflow:auto;padding:4px 20px 24px}
-.cook-ing{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
-.cook-ings-h{display:none;margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.022em}
-.cook-ings-h+.cook-ing{border-top:0}
-.cook-step.on{color:var(--ink)}
-.cook-step.on .n{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.cook-step.on .t{font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.022em;margin-top:1px}
-.cook-step.done .n{background:var(--tint);border-color:var(--tint);color:var(--accent-text)}
-.cook-controls{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.cook-controls .btn{flex:1}
-
-/* Bearbeiten: nur sichtbar, wenn die Ansicht speichern darf */
-body:not(.can-edit) .edit-only{display:none!important}
-.tabs .add-tab{flex:0 0 60px;opacity:1}
-.add-tab i{width:48px;height:48px;box-shadow:0 4px 14px #0000ff59;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
-.ed{height:100%;display:flex;flex-direction:column}
-.ed-top{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;border-bottom:1px solid var(--line)}
-.ed-top h2{text-align:center;font-size:17px}
-.ed-body{flex:1;overflow:auto;padding:18px 20px 24px;display:flex;flex-direction:column;gap:16px}
-.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
-.fld>span{font-size:13px;font-weight:600}
-.fld small{font-size:12.5px;color:var(--muted)}
-.fld input:not([type=file]),.fld select,.fld textarea{width:100%;min-height:50px;padding:13px 14px;font:inherit;font-size:16px;letter-spacing:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:14px}
-.fld textarea{resize:vertical;line-height:1.45}
-.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
-.fld-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.fld-note{margin:0;font-size:13px;color:var(--muted)}
-.fld-note:empty{display:none}
-.fld-note.err{color:var(--danger)}
-.photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.photo-row img{width:72px;height:72px;border-radius:14px;object-fit:cover}
-.btn.small{min-height:44px;padding:0 16px;font-size:15px;cursor:pointer}
-.parse{font-size:14px;margin-top:-8px}
-.parse div{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid var(--line)}
-.parse span{min-width:0}
-.parse b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.import{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--tint);border-radius:18px}
-.imp-title{font-size:15px;font-weight:600}
-.import small{font-size:12.5px;color:var(--muted)}
-.import textarea{width:100%;min-height:76px;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:inherit;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:14px;resize:vertical}
-.import textarea:focus{outline:none;border-color:var(--accent)}
-.imp-row{display:flex;flex-wrap:wrap;gap:8px}
-.import .btn.ghost{background:var(--bg)}
-.import p{margin:0;font-size:13.5px}
-.import p:empty{display:none}
-.import p.err{color:var(--danger)}
-.off{opacity:.4;pointer-events:none}
-.link-danger{align-self:flex-start;min-height:44px;font-size:15px;font-weight:500;color:var(--danger)}
-.ed-foot{display:grid;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.ed-foot p{margin:0;font-size:13.5px;color:var(--muted)}
-.ed-foot p:empty{display:none}
-.ed-foot p.err{color:var(--danger)}
-.ed-foot .btn{width:100%}
-
-@media(min-width:700px){
-  .nav-link,.nav-new{display:inline-flex}
-  .tabs{display:none}
-  main{padding-bottom:40px}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:22px 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .card h3{font-size:19px}
-  .card-text{padding:12px 8px 10px}
-  dialog{width:min(560px,calc(100% - 48px));height:min(720px,calc(100% - 48px));border-radius:28px}
-  .cook-top{padding:14px 20px 12px 16px}
-  .ed-top{padding:12px 16px}
-  .ed-foot{padding:12px 20px 16px}
-}
-@media(min-width:760px){
-  body.on-detail main{padding-top:80px;padding-bottom:40px}
-  .nav-back{margin-left:-6px}
-  .nav-back span{display:inline}
-  .nav-title{text-align:left;padding-left:14px}
-  body.on-detail .nav.scrolled .nav-cook{display:inline-flex}
-  body.on-detail .nav-lang{display:flex}
-  .detail{max-width:1120px;margin:8px auto 0;padding-inline:var(--gutter);display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);column-gap:56px;row-gap:40px;align-items:start}
-  .hero,.hero.blank{grid-column:1;grid-row:1;aspect-ratio:1/1;max-height:none;border-radius:28px}
-  .hero.blank{aspect-ratio:4/3}
-  .sheet{display:contents}
-  .d-info{grid-column:2;grid-row:1;align-self:center}
-  .d-cook{display:inline-flex}
-  .ings-col{grid-column:1;grid-row:2;align-self:stretch;min-width:0}
-  .ings{margin:0;background:var(--tile);border-radius:28px;padding:24px;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
-  .ings .seg{background:var(--bg)}
-  .steps{grid-column:2;grid-row:2;margin:0}
-  .browse{grid-column:1/-1;margin-top:0}
-  .cta-bar{display:none}
-}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:700px){
-  .cats{overflow:visible;-webkit-mask-image:none;mask-image:none;margin:32px 0 0;padding:0}
-  .cats-in{width:auto;flex-wrap:wrap;gap:4px 28px;padding-right:0}
-  .cat{font-size:28px}
-  .list-info{margin:4px 0 18px;font-size:14px}
-  .search{max-width:none}
-  .chips{overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 0 22px;padding:0}
-  .chips-in{width:auto}
-  .chip{flex:1 1 auto;justify-content:center;height:40px}
-}
-@media(min-width:700px) and (max-width:899px){.chip{font-size:13.5px;gap:6px;padding:0 11px 0 8px}}
-@media(min-width:900px){.badge.kitchen.has-short .k-full{display:inline}.badge.kitchen.has-short .k-short{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* Merkmale: kleine Kapseln im Rezept; gefiltert wird über das Menü am Knopf neben der Suche */
-.d-traits{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
-.trait{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 8px;border-radius:999px;background:var(--tint);color:var(--accent-text);font-size:12.5px;font-weight:600;white-space:nowrap}
-/* Suche mit Filter-Knopf: runder Knopf im Stil des Suchfelds, öffnet ein Menü mit Häkchen (mehrere wählbar) */
-.search-row{display:flex;align-items:center;gap:10px;max-width:560px}
-.search-row .search{flex:1;min-width:0;max-width:none}
+.search .icon-btn{width:38px;height:38px;color:var(--muted)}
 .filter{position:relative;flex:none}
-.filter-btn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px var(--shadow);color:var(--accent-text);transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
-.filter-btn:active{transform:scale(.94)}
-.filter-btn[aria-expanded="true"]{background:var(--tile)}
-.filter-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 6px 20px #0000ff40}
-.menu{position:absolute;top:calc(100% + 10px);right:0;z-index:28;width:272px;max-width:calc(100vw - 2*var(--gutter));padding:6px;border-radius:24px;background:var(--float);background:color-mix(in srgb,var(--float) 95%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--line);box-shadow:0 18px 50px var(--glass-shadow),0 2px 8px var(--shadow);transform-origin:top right;animation:menu-in .2s cubic-bezier(.2,.9,.3,1.15)}
-@keyframes menu-in{from{opacity:0;transform:scale(.86)}}
-.menu-item{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px 0 12px;border-radius:18px;text-align:left;font-size:16px;color:var(--ink);transition:background-color .15s ease}
+.filter-btn{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--tile);color:var(--accent-text);transition:background-color .2s ease,color .2s ease,transform .35s var(--spring)}
+.filter-btn:active{transform:scale(.92)}
+.filter-btn[aria-expanded="true"]{background:var(--tile-2)}
+.filter-btn.on{background:var(--accent);color:var(--on-accent)}
+.menu{position:absolute;top:calc(100% + 10px);right:0;z-index:28;width:280px;max-width:calc(100vw - 2*var(--gutter));padding:6px;border-radius:24px;background:var(--float);background:color-mix(in srgb,var(--float) 92%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--line);box-shadow:0 24px 60px var(--glass-shadow),0 2px 8px var(--shadow);transform-origin:top right;animation:menu-in .45s var(--spring)}
+@keyframes menu-in{from{opacity:0;transform:scale(.8) translateY(-6px)}}
+.menu-item{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px 0 12px;border-radius:18px;text-align:left;font-size:17px;letter-spacing:-.02em;color:var(--ink);transition:background-color .15s ease}
 .menu-item>svg{color:var(--muted)}
 .menu-check{display:grid;place-items:center;color:var(--accent-text);visibility:hidden}
 .menu-item[aria-checked="true"]{font-weight:600}
@@ -355,211 +143,272 @@ body:not(.can-edit) .edit-only{display:none!important}
 .menu-item:active:not(:disabled){background:var(--tile)}
 @media(hover:hover){.menu-item:hover:not(:disabled){background:var(--tile)}}
 .menu-reset{position:relative;margin-top:7px;color:var(--accent-text)}
-.menu-reset::before{content:"";position:absolute;left:10px;right:10px;top:-4px;border-top:1px solid var(--line)}
-@media(min-width:700px){.search-row{max-width:none}}
-@media(prefers-reduced-motion:reduce){.menu{animation:none}}
+.menu-reset::before{content:"";position:absolute;left:12px;right:12px;top:-4px;border-top:1px solid var(--line)}
+/* Kategorien: große Textreiter; der gewählte ist zugleich die Überschrift der Liste */
+.cats{overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--gutter);margin:28px calc(-1*var(--gutter)) 0;padding:0 var(--gutter);-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 44px),transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cats-in{display:flex;align-items:baseline;gap:20px;width:max-content;padding-right:28px}
+.cat{position:relative;flex:none;min-height:44px;font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.034em;white-space:nowrap;color:var(--faint);transition:color .25s ease}
+.cat[aria-pressed="true"]{color:var(--accent-text)}
+@media(hover:hover){.cat:not([aria-pressed="true"]):hover{color:var(--muted)}}
+.list-info{margin:0 0 16px;font-size:13px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.count{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Küchen: Kapseln über der Liste; die gewählte ist blau */
+.chips{overflow-x:auto;scrollbar-width:none;scroll-padding-inline:var(--gutter);margin:0 calc(-1*var(--gutter)) 24px;padding:2px var(--gutter);-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--gutter),#000 calc(100% - 40px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips-in{display:flex;flex-wrap:wrap;gap:8px;width:max-content;padding-right:24px}
+.chips .brk{flex-basis:100%;height:0}
+.chip{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px 0 11px;border-radius:999px;background:var(--tile);font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;transition:background-color .2s ease,color .2s ease,transform .35s var(--spring)}
+.chip::after{content:"";position:absolute;inset:-4px 0}
+.chip svg{flex:none;color:var(--muted);transition:color .2s ease}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.chip[aria-pressed="true"] svg{color:var(--on-accent)}
+@media(hover:hover){.chip:not([aria-pressed="true"]):hover{background:var(--tile-2)}}
+/* Rezeptkarten: das Foto führt, Text ruhig darunter */
+.grid{display:grid;gap:28px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;min-width:0}
+.card-link{display:flex;flex-direction:column;height:100%;border-radius:var(--r-l);transition:transform .45s var(--spring)}
+.card-link:active{transform:scale(.97)}
+.media{position:relative;aspect-ratio:1/1;border-radius:var(--r-l);overflow:hidden;background:var(--tile);color:var(--accent-text);display:grid;place-items:center;isolation:isolate}
+.media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){.card:hover .media img{transform:scale(1.045)}}
+.badge{position:absolute;left:8px;top:8px;z-index:1;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;letter-spacing:-.005em;line-height:1;padding:6px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge.kitchen{top:auto;bottom:8px;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:5px 9px 5px 7px;background:var(--float);color:var(--accent-text)}
+.badge.kitchen svg{flex:none}
+.badge.kitchen span{overflow:hidden;text-overflow:ellipsis}
+.badge.kitchen.has-short .k-full{display:none}
+.card-text{display:flex;flex-direction:column;flex:1;min-width:0;padding:12px 4px 0}
+.card h3{font-size:17px;font-weight:600;line-height:1.24;letter-spacing:-.024em;margin:0 0 4px;hyphens:auto;overflow-wrap:anywhere;text-wrap:pretty}
+.card-meta{display:flex;flex-wrap:wrap;gap:0 10px;margin:0;font-size:13px;color:var(--muted)}
+.card-meta span{white-space:nowrap}
+.card-meta span+span::before{content:"·";margin-right:10px;color:var(--faint)}
+.heart{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:var(--float);color:var(--float-ink);display:grid;place-items:center;box-shadow:0 2px 10px #00000026;transition:transform .45s var(--spring),background-color .2s ease}
+.heart svg{width:19px;height:19px}
+.heart::after{content:"";position:absolute;inset:-6px}
+.heart:active{transform:scale(.86)}
+.heart[aria-pressed="true"],.nav .nav-icon.nav-fav[aria-pressed="true"]{background:var(--accent2);color:var(--on-accent2);border-color:transparent}
+.heart[aria-pressed="true"] svg,.nav-icon[aria-pressed="true"] svg{fill:currentColor}
+.heart[aria-pressed="true"]{animation:pop .5s var(--spring)}
+@keyframes pop{40%{transform:scale(1.18)}}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--tile);border-radius:var(--r-xl)}
+.empty h3{font-size:20px;font-weight:700;letter-spacing:-.022em;margin:0 0 6px}
+.empty p{color:var(--muted);font-size:15px;margin:0 auto 20px;max-width:36ch}
+.empty .btn{margin:4px}
+.empty .btn.ghost{background:var(--bg);color:var(--accent-text)}
 
-/* Quelle am Ende des Rezepts; Teilen, Drucken und Einkaufsliste stehen oben im Kopf als drei gleich breite Flächen, ab 760 px unter dem Kochmodus-Knopf */
-.src{font-size:14px;color:var(--muted);margin:16px 0 0;max-width:62ch}
-.src a{color:var(--accent-text);font-weight:500;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-.d-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.d-row .btn.small{flex-direction:column;gap:5px;min-height:64px;padding:8px 6px;border-radius:20px;font-size:13px;font-weight:500;letter-spacing:-.005em;line-height:1.2;white-space:normal;text-align:center}
-.d-row .btn.small svg{width:21px;height:21px}
-.d-cook{grid-column:1/-1}
-@media(min-width:760px){
-  .d-row{gap:10px;margin-top:22px;max-width:460px}
-  .d-row .btn.small{min-height:68px;font-size:13.5px}
-}
+/* ---------- Rezept: randloses Foto, darüber gleitendes Blatt ---------- */
+.hero{position:relative;width:100%;aspect-ratio:1/1;max-height:68vh;overflow:hidden;background:var(--tile);color:var(--accent-text);display:grid;place-items:center}
+.hero.blank{aspect-ratio:2/1}
+.hero img{display:block;width:100%;height:100%;object-fit:cover}
+.sheet{position:relative;margin-top:-28px;background:var(--bg);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:28px var(--gutter) 8px}
+.d-info h1{font-size:clamp(34px,8.4vw,64px);font-weight:700;line-height:1.04;letter-spacing:-.036em;margin:6px 0 0;hyphens:auto;overflow-wrap:break-word}
+.d-tag{margin:10px 0 0;max-width:40ch;font-size:19px;line-height:1.35;letter-spacing:-.02em;color:var(--muted)}
+.d-tag:empty{display:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:15px;font-weight:500;letter-spacing:-.015em}
+.facts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.facts svg{color:var(--accent-text)}
+.d-traits{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.trait{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 8px;border-radius:999px;background:var(--tint);color:var(--accent-text);font-size:13px;font-weight:600;white-space:nowrap}
+.d-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:24px}
+.d-row .btn.small{flex-direction:column;gap:5px;min-height:66px;padding:8px 6px;border-radius:var(--r-l);font-size:13px;font-weight:500;letter-spacing:-.005em;line-height:1.2;white-space:normal;text-align:center;color:var(--accent-text)}
+.d-row .btn.small svg{width:22px;height:22px}
+.d-row .shop-add[aria-pressed="true"]{background:var(--tint);font-weight:600}
+.d-cook{display:none;grid-column:1/-1}
+.ings{margin-top:32px;min-width:0}
+.ings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.seg{display:flex;flex-wrap:wrap;gap:3px;padding:3px;background:var(--tile);border-radius:var(--r-m);margin-bottom:14px}
+.seg button{flex:1 1 auto;min-height:38px;padding:0 12px;border-radius:13px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--muted);transition:background-color .25s ease,color .25s ease}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:0 2px 8px #0000ff33}
+.stepper{display:flex;align-items:center;background:var(--tile);border-radius:999px;padding:2px}
+.stepper button{width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:400;line-height:1;color:var(--accent-text);transition:background-color .2s ease,transform .35s var(--spring)}
+.stepper button:active:not(:disabled){transform:scale(.85);background:var(--tile-2)}
+.stepper input{width:34px;border:0;background:none;text-align:center;font:inherit;font-size:17px;font-weight:700;color:inherit;-moz-appearance:textfield;appearance:textfield;font-variant-numeric:tabular-nums}
+.stepper input::-webkit-inner-spin-button{display:none}
+.basis{font-size:13px;color:var(--muted);margin:0 0 4px}
+.ing{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);font-size:17px;letter-spacing:-.02em;line-height:1.35;cursor:pointer}
+.ing:first-child{border-top:0}
+.ing input{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.5px solid var(--line-strong);border-radius:50%;background:transparent center/14px no-repeat;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.ing input:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");animation:pop .45s var(--spring)}
+.ing-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.ing-name small{display:block;margin-top:1px;font-size:13px;letter-spacing:-.005em;color:var(--muted)}
+.amount{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ing:has(input:checked) .ing-name,.ing:has(input:checked) .amount{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+.steps{margin-top:40px;min-width:0}
+.steps h2{margin-bottom:8px}
+.step-list{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--tile);color:var(--accent-text);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.step p{margin:2px 0 0;font-size:17px;line-height:1.55;letter-spacing:-.018em;max-width:62ch}
+.note{background:var(--tint);border-radius:var(--r-l);padding:16px 18px;font-size:15px;line-height:1.5;margin-top:20px;max-width:62ch}
+.src{font-size:15px;color:var(--muted);margin:18px 0 0;max-width:62ch}
+.src a{color:var(--accent-text);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.fine{font-size:13px;line-height:1.45;color:var(--muted);margin:14px 0 0;max-width:62ch}
+.mine{margin-top:28px;padding:18px;border-radius:var(--r-l);background:var(--tile);max-width:62ch}
+.mine-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mine-info{margin:0;font-size:15px;color:var(--muted)}
+.mine-info b{color:var(--ink);font-weight:600}
+.mine .btn.ghost{background:var(--bg);gap:6px;font-weight:600;color:var(--accent-text)}
+.mine .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.mine-note{display:block;margin-top:16px}
+.mine-note span{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
+.mine-note textarea{display:block;width:100%;min-height:64px;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:inherit;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-m);resize:vertical}
+.mine-note textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.mine-hint{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.browse{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding:14px 0 24px}
+.browse a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;letter-spacing:-.015em;color:var(--accent-text);max-width:48%}
+.browse a span{overflow-wrap:anywhere;hyphens:auto}
+.browse a svg{flex:none}
+.browse a:last-child{margin-left:auto;text-align:right}
+.cta-bar{position:sticky;bottom:0;z-index:5;padding:24px var(--gutter) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 64%,transparent)}
+.cta-bar .btn{width:100%;box-shadow:0 10px 30px #0000ff40}
 
-/* Kurzer Hinweis am unteren Rand, z. B. "Link kopiert" */
-.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 8px 28px var(--glass-shadow)}
-.toast a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.toast .sel{-webkit-user-select:all;user-select:all;font-weight:600;overflow-wrap:anywhere}
+/* ---------- Dialoge: Blätter, die von unten hereinfedern ---------- */
+dialog{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog[open]{animation:sheet-in .6s var(--spring)}
+dialog[open]::backdrop{animation:fade-in .3s ease}
+dialog.leaving{animation:sheet-out .3s var(--ease) forwards}
+dialog.leaving::backdrop{animation:fade-out .3s ease forwards}
+@keyframes sheet-in{from{transform:translateY(100%)}}
+@keyframes sheet-out{to{transform:translateY(100%)}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+/* Runde Schließen-Knöpfe in Kochmodus und Formular */
+.cook-top .icon-btn,.ed-top .icon-btn{position:relative;width:40px;height:40px;background:var(--tile);color:var(--ink);transition:background-color .2s ease,transform .35s var(--spring)}
+.cook-top .icon-btn::after,.ed-top .icon-btn::after{content:"";position:absolute;inset:-4px}
+.cook-top .icon-btn svg,.ed-top .icon-btn svg{width:17px;height:17px;stroke-width:2.6}
+.cook-top .icon-btn:active,.ed-top .icon-btn:active{transform:scale(.88)}
+@media(hover:hover){.cook-top .icon-btn:hover,.ed-top .icon-btn:hover{background:var(--tile-2)}}
 
-/* Timer: Knöpfe unter dem Schritt, laufende Timer als limettengrüne Kapseln (im Kochmodus über den Knöpfen, sonst schwebend) */
-.step-timers{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px 46px}
-.tbtn{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:var(--tile);color:var(--muted);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease,transform .15s ease}
+/* ---------- Kochmodus: bildschirmfüllend, ein großer Schritt, Fortschritt in Segmenten ---------- */
+#cooking{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}
+#cook-content{height:100%}
+.cook{height:100%;display:flex;flex-direction:column}
+.cook-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px}
+.cook-title{font-size:17px;font-weight:600;letter-spacing:-.022em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cook-count{min-width:44px;text-align:right;font-size:17px;font-weight:600;color:var(--accent-text);font-variant-numeric:tabular-nums}
+#cook-speak[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.cook-top #cook-speak svg{width:19px;height:19px;stroke-width:2}
+.cook-prog{display:flex;gap:4px;padding:0 16px 4px}
+.cook-prog i{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.cook-prog i::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--spring)}
+.cook-prog i.on::after{transform:none}
+.cook-tabs{margin:10px 16px 2px}
+.cook-list{flex:1;overflow:auto;list-style:none;margin:0;padding:8px 20px 40vh;overscroll-behavior:contain}
+.cook-list li{transition:opacity .35s ease}
+.cook-step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;width:100%;padding:18px 0;text-align:left;color:var(--muted);cursor:pointer;-webkit-user-select:none;user-select:none}
+.cook-step .n{width:32px;height:32px;border-radius:50%;background:var(--tile);color:var(--muted);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color .3s ease,color .3s ease,transform .45s var(--spring)}
+.cook-step .b{display:block;min-width:0}
+.cook-step .t{display:block;margin-top:4px;font-size:17px;line-height:1.45;letter-spacing:-.02em;transition:font-size .45s var(--spring),color .3s ease}
+.cook-step.on{color:var(--ink)}
+.cook-step.on .n{background:var(--accent);color:var(--on-accent);transform:scale(1.06)}
+.cook-step.on .t{font-size:26px;font-weight:600;line-height:1.28;letter-spacing:-.03em;margin-top:0}
+.cook-step.done .n{background:var(--tint);color:var(--accent-text)}
+.cook-step.done{opacity:.55}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.use{max-width:100%;font-size:13px;line-height:1.3;padding:5px 10px;border-radius:var(--r-s);background:var(--tile);color:var(--muted)}
+.use b{font-weight:700;font-variant-numeric:tabular-nums}
+.cook-step.on .use{background:var(--tint);color:var(--ink);font-size:16px;padding:8px 12px}
+.cook-step.on .use b{color:var(--accent-text)}
+.cook-ings{flex:1;overflow:auto;padding:4px 20px 24px}
+.cook-ing{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:17px;letter-spacing:-.02em}
+.cook-ings-h{display:none;margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-.026em}
+.cook-ings-h+.cook-ing{border-top:0}
+.cook-hint{margin:0;padding:8px 20px 10px;font-size:13px;color:var(--muted);text-align:center}
+.cook-controls{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.cook-controls .btn{flex:1;min-height:56px}
+/* Timer: Knöpfe unter dem Schritt, laufende Timer als limettengrüne Kapseln */
+.step-timers{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px 46px}
+.tbtn{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:999px;background:var(--tile);color:var(--muted);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease,transform .35s var(--spring)}
 .tbtn::after{content:"";position:absolute;inset:-4px 0}
-.tbtn:active{transform:scale(.96)}
-.cook-step.on+.step-timers .tbtn{height:40px;padding:0 16px 0 12px;background:var(--tint);color:var(--accent-text);font-size:15px}
+.tbtn:active{transform:scale(.94)}
+.cook-step.on+.step-timers .tbtn{height:44px;padding:0 18px 0 14px;background:var(--accent);color:var(--on-accent);font-size:17px}
 .tbtn.run,.tbtn.ring,.cook-step.on+.step-timers .tbtn.run,.cook-step.on+.step-timers .tbtn.ring{background:var(--accent2);color:var(--on-accent2)}
 .tbtn.ring,.tpill.ring{animation:ring 1s ease-in-out infinite}
 @keyframes ring{50%{transform:scale(1.06)}}
-.cook-timers{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 0;border-top:1px solid var(--line)}
+.cook-timers{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px 0;border-top:1px solid var(--line);background:var(--bg)}
 .cook-timers::-webkit-scrollbar{display:none}
 .cook-timers:not([hidden])+.cook-controls{border-top:0;padding-top:10px}
-.tpill{flex:none;display:inline-flex;align-items:center;height:40px;max-width:100%;border-radius:999px;background:var(--accent2);color:var(--on-accent2);font-size:14px;box-shadow:0 4px 16px var(--glass-shadow)}
-.tpill-go{display:inline-flex;align-items:center;gap:6px;min-width:0;height:100%;padding:0 2px 0 12px;color:inherit}
+.tpill{flex:none;display:inline-flex;align-items:center;height:42px;max-width:100%;border-radius:999px;background:var(--accent2);color:var(--on-accent2);font-size:15px;box-shadow:0 6px 20px #00000026;animation:pill-in .5s var(--spring)}
+@keyframes pill-in{from{opacity:0;transform:translateY(12px) scale(.9)}}
+.tpill-go{display:inline-flex;align-items:center;gap:6px;min-width:0;height:100%;padding:0 2px 0 13px;color:inherit}
 .tpill-go b{font-weight:700;font-variant-numeric:tabular-nums}
 .tpill-go span{min-width:0;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;opacity:.7}
-.tpill-x{flex:none;width:38px;height:100%;display:grid;place-items:center;color:inherit;opacity:.85}
-.timer-dock{position:fixed;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 var(--gutter);pointer-events:none}
+.tpill-x{flex:none;width:40px;height:100%;display:grid;place-items:center;color:inherit;opacity:.8}
+.timer-dock{position:fixed;left:0;right:0;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 var(--gutter);pointer-events:none}
 .timer-dock:empty{display:none}
 .timer-dock .tpill{pointer-events:auto}
-body.on-detail .timer-dock{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
-@media(min-width:700px){.timer-dock{bottom:24px}}
-@media(min-width:760px){body.on-detail .timer-dock{bottom:24px}}
-@media(prefers-reduced-motion:reduce){.tbtn.ring,.tpill.ring{animation:none}}
+body.on-detail .timer-dock{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 
-/* Formular: drei Zahlenfelder nebeneinander, Merkmale zum Ankreuzen */
+/* ---------- Formular und Zugänge ---------- */
+body:not(.can-edit) .edit-only{display:none!important}
+.tabs .add-tab{flex:0 0 60px;opacity:1}
+.add-tab i{width:50px;height:50px;box-shadow:0 6px 18px #0000ff59;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.ed{height:100%;display:flex;flex-direction:column}
+.ed-top{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;border-bottom:1px solid var(--line)}
+.ed-top h2{text-align:center;font-size:17px;font-weight:600;letter-spacing:-.022em}
+.ed-body{flex:1;overflow:auto;padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span{font-size:13px;font-weight:600}
+.fld small{font-size:13px;line-height:1.4;color:var(--muted)}
+.fld input:not([type=file]),.fld select,.fld textarea{width:100%;min-height:50px;padding:13px 14px;font:inherit;font-size:16px;letter-spacing:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-m);transition:border-color .2s ease,box-shadow .2s ease,background-color .4s ease}
+.fld select{-webkit-appearance:none;appearance:none;padding-right:38px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 12px center/18px no-repeat}
+.fld textarea{resize:vertical;line-height:1.45}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.fld input.filled:not([type=file]),.fld textarea.filled,.fld select.filled{background-color:var(--tint)}
+.fld-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .fld-row.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fld-row.three .fld>span{white-space:nowrap}
 .fld-row+.fld-note{margin-top:-8px}
+.fld-note{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.fld-note:empty{display:none}
+.fld-note.err{color:var(--danger)}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
 .check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line-strong);border-radius:999px;font-size:15px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
 .fld .check input{-webkit-appearance:none;appearance:none;flex:none;width:20px;min-height:0;height:20px;margin:0;padding:0;border:1.5px solid var(--line-strong);border-radius:50%;background:transparent center/13px no-repeat;cursor:pointer}
 .fld .check input:checked{background-color:var(--accent);border-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .check:has(input:checked){border-color:var(--accent);background:var(--tint)}
-
-/* Drucken und "Als PDF sichern": nur das Rezept, schwarz auf weiß, Foto klein neben dem Titel */
-@media print{
-  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#ffffff;--tile:#ffffff;--ink:#000000;--muted:#444444;--line:#cccccc;--line-strong:#999999;--accent-text:#000000;--tint:#f0f0f0;color-scheme:light;padding:0}
-  @page{margin:14mm}
-  body{background:#ffffff;font-size:11pt}
-  .nav,.tabs,footer,.cta-bar,.browse,.d-row,.fine,.timer-dock,.toast,dialog,.stepper,.seg,.ing input,.heart{display:none!important}
-  main,body.on-detail main{padding:0}
-  .detail{display:block;max-width:none;margin:0;padding:0}
-  .hero,.hero.blank{float:right;width:50mm;height:50mm;aspect-ratio:auto;max-height:none;margin:0 0 6mm 8mm;border-radius:4mm}
-  .hero.blank{display:none}
-  .sheet{display:block;margin:0;padding:0;border-radius:0;background:none}
-  .d-info h1{font-size:22pt;margin:2mm 0 3mm}
-  .trait{border:1px solid var(--line-strong);background:none}
-  .ings-col{clear:both}
-  .ings{position:static;max-height:none;overflow:visible;margin:8mm 0 0;padding:0;border-radius:0;background:none}
-  #ingredient-list{columns:2;column-gap:10mm}
-  .ing{break-inside:avoid;padding:1.6mm 0;font-size:10.5pt;cursor:auto}
-  .steps{margin:8mm 0 0}
-  .step{break-inside:avoid;padding:2.2mm 0}
-  .step p,.note,.src{max-width:none}
-  .step p{font-size:10.5pt}
-  .note{break-inside:avoid;border:1px solid var(--line);background:none}
-  .src a{color:#000000;text-decoration:none}
-  .src a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
-}
-
-/* Startbild der Website: ganze Fläche blau, Logo mit Namen in der Mitte, die Körner fallen als Ladezeichen */
-html.splashing{background:#0000ff}
-.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding-bottom:8vh;background:#0000ff;color:#ffffff;transition:opacity .45s ease}
-.splash.out{opacity:0;pointer-events:none}
-.splash-in{display:flex;align-items:center;gap:12px;font-weight:700;font-size:56px;line-height:1;letter-spacing:-.04em;animation:splash-in .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .45s ease}
-.splash.out .splash-in{transform:scale(1.06)}
-.splash svg{display:block;width:78px;height:78px}
-.splash circle{fill:var(--accent2);animation:splash-grain 1.15s ease-in infinite both}
-.splash circle:nth-of-type(2){animation-delay:.16s}
-.splash circle:nth-of-type(3){animation-delay:.32s}
-@keyframes splash-in{from{opacity:0;transform:scale(.9)}}
-@keyframes splash-grain{0%{opacity:0;transform:translate(7px,-8px)}40%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@media(prefers-reduced-motion:reduce){.splash,.splash-in{transition:none}.splash-in,.splash circle{animation:none}}
-@media print{.splash{display:none}}
-
-/* Zähler am Einkaufslisten-Reiter */
-.tabs button{position:relative}
-.tab-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;font-style:normal;line-height:1;font-variant-numeric:tabular-nums}
-.tabs .tab-n{position:absolute;top:5px;left:calc(50% + 6px)}
-.nav-link .tab-n{margin-left:6px}
-
-/* Kochmodus: immer bildschirmfüllend (auch auf iPad und Desktop), Vorlese-Knopf, Hinweis auf die Tippflächen */
-#cooking{width:100%;height:100%;max-width:none;max-height:none;border-radius:0}
-#cook-speak[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.cook-top #cook-speak svg{width:19px;height:19px;stroke-width:2}
-.cook-hint{margin:0;padding:8px 20px 10px;font-size:13px;color:var(--muted);text-align:center}
-@media(min-width:700px){
-  .cook-top{padding:calc(env(safe-area-inset-top,0px) + 16px) 28px 14px}
-  .cook-title{font-size:20px}
-  .cook-count{font-size:20px}
-  .cook-tabs{margin:14px 28px 6px;max-width:520px}
-  .cook-list{padding:8px 32px 32px}
-  .cook-step{grid-template-columns:40px minmax(0,1fr);gap:18px;padding:22px 0}
-  .cook-step .n{width:40px;height:40px;font-size:15px}
-  .cook-step .t{font-size:18px;max-width:46em}
-  .cook-step.on .t{font-size:28px;line-height:1.3}
-  .use{font-size:15px;padding:6px 12px}
-  .cook-step.on .use{font-size:17px;padding:8px 14px}
-  .step-timers{margin:-8px 0 22px 58px}
-  .cook-ings{padding:8px 32px 32px}
-  .cook-ing{font-size:18px;padding:15px 0}
-  .cook-timers{padding:12px 28px 0}
-  .cook-controls{padding:14px 28px calc(16px + env(safe-area-inset-bottom,0px))}
-  .cook-controls .btn{min-height:60px;font-size:18px}
-}
-/* Breite Schirme (iPad quer, Desktop): Schritte links, Zutaten dauerhaft rechts daneben */
-@media(min-width:960px){
-  .cook{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"top top" "prog prog" "list ings" "hint ings" "timers ings" "controls ings"}
-  .cook-top{grid-area:top}
-  .cook-prog{grid-area:prog}
-  .cook-tabs{display:none}
-  .cook-list{grid-area:list}
-  .cook .cook-list[hidden]{display:block!important}
-  .cook-hint{grid-area:hint}
-  .cook-timers{grid-area:timers}
-  .cook-controls{grid-area:controls}
-  .cook-ings{grid-area:ings;border-left:1px solid var(--line);padding:24px 28px 32px;background:var(--tile)}
-  .cook .cook-ings[hidden]{display:block!important}
-  .cook-ings-h{display:block}
-  .cook-ing{font-size:17px}
-}
-
-/* Für mich: Gekocht-Vermerk und eigene Notiz am Ende des Rezepts */
-.mine{margin-top:24px;padding:16px;border-radius:22px;background:var(--tile);max-width:62ch}
-.mine-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mine-info{margin:0;font-size:14.5px;color:var(--muted)}
-.mine-info b{color:var(--ink);font-weight:600}
-.mine .btn.ghost{background:var(--bg);gap:6px;font-weight:500}
-.mine .btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.mine-note{display:block;margin-top:14px}
-.mine-note span{display:block;margin-bottom:6px;font-size:13px;font-weight:600}
-.mine-note textarea{display:block;width:100%;min-height:64px;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:inherit;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:14px;resize:vertical}
-.mine-note textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
-.mine-hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
-.toast-btn{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
-
-/* Einkaufsliste: Knopf unter den Zutaten und eigene Ansicht */
-.d-row .shop-add[aria-pressed="true"]{background:var(--tint);color:var(--accent-text);font-weight:600}
-.shop{padding-top:12px}
-.shop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.shop-head h1{font-size:clamp(28px,5vw,40px);margin:0}
-.shop-actions{display:flex;gap:8px}
-.shop-actions .btn{gap:7px;font-weight:500}
-.shop .sec-head{margin:24px 0 8px}
-.shop-r{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-.shop-r-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-.shop-r-img{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;background:var(--tint);color:var(--accent-text);display:grid;place-items:center}
-.shop-r-img img{display:block;width:100%;height:100%;object-fit:cover}
-.shop-r-name{min-width:0;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
-.shop-r-name small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
-.shop-r .stepper{flex:none}
-.shop-r .stepper button{width:36px;height:36px}
-.stepper-n{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.shop-x{width:36px;height:36px;color:var(--muted)}
-.shop .empty{margin-top:24px}
-@media(min-width:760px){
-  .shop-cols{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:8px 48px;align-items:start}
-  .shop-recipes{position:sticky;top:76px}
-}
-@media print{.mine,.shop-add{display:none!important}}
-/* iPad hochkant (760–899 px): zweispaltiges Rezept mit schmalerer Zutatenspalte */
-@media(min-width:760px) and (max-width:899px){
-  .detail{grid-template-columns:minmax(260px,310px) minmax(0,1fr);column-gap:32px;row-gap:28px}
-  .ings{padding:20px}
-  .d-cook{min-height:50px;padding:0 20px;font-size:16px}
-}
-
-/* Anmeldung auf der Website: füllt den Bildschirm, bis Name und Passwort passen */
-body.locked>.nav,body.locked>.tabs,body.locked>main,body.locked>footer,body.locked>.timer-dock{display:none}
-.login{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 24px) var(--gutter) calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--bg)}
-.login-in{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:8vh}
-.login-in svg{align-self:center;margin-bottom:4px}
-.login-in h1{margin:0;text-align:center;font-size:32px}
-.login-sub{margin:0 0 12px;text-align:center;font-size:15px;color:var(--muted);text-wrap:balance}
-.login-in input{width:100%;height:54px;padding:0 20px;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;letter-spacing:inherit}
-.login-in input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
-.login-msg{margin:0;min-height:20px;text-align:center;font-size:14px;color:var(--danger)}
-.login-in .btn{width:100%}
-/* Zeile am Ende der Übersicht: angemeldet als, Abmelden, Zugänge */
-.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin:32px 0 0;font-size:13px;color:var(--muted)}
-.acct button{min-height:44px;font-weight:600;color:var(--accent-text)}
-@media print{.login,.acct{display:none!important}}
-/* Zugänge verwalten */
+.photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.photo-row img{width:72px;height:72px;border-radius:var(--r-m);object-fit:cover}
+.parse{font-size:14px;margin-top:-8px;border-radius:var(--r-m);background:var(--tile);padding:4px 14px}
+.parse:empty{display:none}
+.parse div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.parse div:first-child{border-top:0}
+.parse span{min-width:0}
+.parse b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Erfassen: Quelle wählen, erklären, erkennen lassen, dann prüfen */
+.import{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--tile);border-radius:var(--r-l)}
+.imp-title{font-size:17px;font-weight:700;letter-spacing:-.022em}
+.import small,.import .imp-lead{font-size:13px;line-height:1.45;color:var(--muted);margin:0}
+.imp-src{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.imp-src button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:68px;padding:8px 4px;border-radius:var(--r-m);background:var(--bg);font-size:13px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--ink);text-align:center;transition:background-color .2s ease,color .2s ease,transform .35s var(--spring)}
+.imp-src button svg{color:var(--accent-text)}
+.imp-src button:active{transform:scale(.95)}
+.imp-src button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.imp-src button[aria-pressed="true"] svg{color:var(--on-accent)}
+.imp-panel{display:flex;flex-direction:column;gap:10px;animation:fade-up .4s var(--spring)}
+@keyframes fade-up{from{opacity:0;transform:translateY(6px)}}
+.imp-how{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.45;color:var(--ink)}
+.imp-how li+li{margin-top:4px}
+.import textarea,.import input[type=url]{width:100%;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:inherit;line-height:1.45;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-m)}
+.import textarea{min-height:96px;resize:vertical}
+.import input[type=url]{min-height:50px}
+.import textarea:focus,.import input[type=url]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px #0000ff1f}
+.imp-row{display:flex;flex-wrap:wrap;gap:8px}
+.import .btn.ghost{background:var(--bg);color:var(--accent-text)}
+.import p{margin:0;font-size:14px;line-height:1.45}
+.import p:empty{display:none}
+.import p.err{color:var(--danger)}
+.import p.ok{padding:12px 14px;border-radius:var(--r-m);background:var(--bg);color:var(--ink)}
+.off{opacity:.4;pointer-events:none}
+.link-danger{align-self:flex-start;min-height:44px;font-size:15px;font-weight:500;color:var(--danger)}
+.ed-foot{display:grid;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ed-foot p{margin:0;font-size:14px;color:var(--muted)}
+.ed-foot p:empty{display:none}
+.ed-foot p.err{color:var(--danger)}
+.ed-foot .btn{width:100%}
 .ac-user{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
 .ac-user:last-child{border-bottom:1px solid var(--line)}
 .ac-name{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -572,8 +421,253 @@ body.locked>.nav,body.locked>.tabs,body.locked>main,body.locked>footer,body.lock
 .ac-pw input{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .ac-pw .btn{min-height:50px}
 .ac-form input[readonly]{color:var(--muted)}
-.ac-new pre{margin:0;padding:12px 14px;border-radius:14px;background:var(--bg);font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-.ac-new small{font-size:12.5px;color:var(--muted)}
+.ac-new pre{margin:0;padding:12px 14px;border-radius:var(--r-m);background:var(--bg);font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+
+/* ---------- Einkaufsliste: wie Erinnerungen, nur ruhiger ---------- */
+.shop{padding-top:8px}
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.shop-head h1{font-size:34px;line-height:1.1;letter-spacing:-.034em;margin:0}
+.shop-sub{margin:4px 0 0;font-size:15px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.shop-sub b{color:var(--accent-text);font-weight:700}
+.shop-actions{display:flex;gap:8px}
+.shop-actions .btn{gap:7px;color:var(--accent-text)}
+.shop-actions .btn[data-armed="1"]{background:var(--danger);color:#ffffff}
+.group-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 10px;font-size:20px;font-weight:700;letter-spacing:-.024em}
+.group{background:var(--tile);border-radius:var(--r-l);padding:0 16px}
+.group .ing{padding:14px 0;border-top:1px solid var(--line-strong);border-top-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
+.group .ing:first-child{border-top:0}
+.group .ing input{background-color:var(--bg)}
+.group .ing input:checked{background-color:var(--accent)}
+.group.done .ing{color:var(--muted)}
+.ing.ticking{animation:tick-out .5s var(--ease) .25s forwards}
+@keyframes tick-out{to{opacity:0;transform:translateX(12px)}}
+.shop-r{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--line-strong) 60%,transparent)}
+.shop-r:first-child{border-top:0}
+.shop-r-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.shop-r-img{flex:none;width:52px;height:52px;border-radius:var(--r-s);overflow:hidden;background:var(--bg);color:var(--accent-text);display:grid;place-items:center}
+.shop-r-img img{display:block;width:100%;height:100%;object-fit:cover}
+.shop-r-name{min-width:0;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:-.018em;overflow-wrap:anywhere}
+.shop-r-name small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.shop-r .stepper{flex:none;background:var(--bg)}
+.shop-r .stepper button{width:34px;height:34px;font-size:20px}
+.stepper-n{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.shop-x{width:34px;height:34px;color:var(--muted)}
+.shop .empty{margin-top:28px}
+.shop .fine{margin-top:14px}
+
+/* ---------- Hinweis, Konto-Zeile ---------- */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 12px 34px var(--glass-shadow);animation:toast-in .55s var(--spring)}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,16px) scale(.92)}}
+.toast svg{flex:none}
+.toast a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.toast .sel{-webkit-user-select:all;user-select:all;font-weight:600;overflow-wrap:anywhere}
+.toast-btn{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin:40px 0 0;font-size:13px;color:var(--muted)}
+.acct button{min-height:44px;font-weight:600;color:var(--accent-text)}
+.tab-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;font-style:normal;line-height:1;font-variant-numeric:tabular-nums}
+.tabs .tab-n{position:absolute;top:5px;left:calc(50% + 6px)}
+.nav-link .tab-n{margin-left:6px}
+
+/* ---------- Anmeldung ---------- */
+body.locked>.nav,body.locked>.tabs,body.locked>main,body.locked>footer,body.locked>.timer-dock{display:none}
+.login{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 24px) var(--gutter) calc(env(safe-area-inset-bottom,0px) + 24px);background:var(--bg)}
+.login-in{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:stretch;gap:0;margin-bottom:6vh;animation:fade-up .7s var(--spring) both}
+.login-mark{align-self:center;width:84px;height:84px;margin-bottom:22px;border-radius:24px;background:var(--accent);color:#ffffff;display:grid;place-items:center;box-shadow:0 14px 40px #0000ff4d}
+.login-mark svg{display:block}
+.login-mark circle{fill:var(--accent2)}
+.login-in h1{margin:0;text-align:center;font-size:34px;line-height:1.1;letter-spacing:-.034em}
+.login-sub{margin:10px 0 28px;text-align:center;font-size:17px;line-height:1.4;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
+.login-group{display:flex;flex-direction:column;background:var(--tile);border-radius:var(--r-l);overflow:hidden}
+.login-group input{width:100%;height:56px;padding:0 18px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;letter-spacing:-.02em;outline:none}
+.login-group input+input{border-top:1px solid color-mix(in srgb,var(--line-strong) 70%,transparent)}
+.login-group input:focus{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.login-group:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.login-msg{margin:12px 0 0;min-height:20px;text-align:center;font-size:15px;color:var(--danger)}
+.login-in .btn{width:100%;margin-top:8px}
+.login-note{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.45;color:var(--muted)}
+.login-note:empty{display:none}
+
+/* ---------- Startbild: ganze Fläche blau, Logo mit Namen, die Körner fallen als Ladezeichen ---------- */
+html.splashing{background:#0000ff}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding-bottom:8vh;background:#0000ff;color:#ffffff;transition:opacity .5s ease}
+.splash.out{opacity:0;pointer-events:none}
+.splash-in{display:flex;align-items:center;gap:12px;font-weight:700;font-size:64px;line-height:1;letter-spacing:-.05em;animation:splash-in .9s var(--spring) both;transition:transform .5s var(--ease)}
+.splash.out .splash-in{transform:scale(1.08)}
+.splash svg{display:block;width:84px;height:84px}
+.splash circle{fill:var(--accent2);animation:splash-grain 1.15s ease-in infinite both}
+.splash circle:nth-of-type(2){animation-delay:.16s}
+.splash circle:nth-of-type(3){animation-delay:.32s}
+@keyframes splash-in{from{opacity:0;transform:scale(.86)}}
+@keyframes splash-grain{0%{opacity:0;transform:translate(7px,-8px)}40%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+
+/* ---------- Übergänge zwischen Übersicht und Rezept (View Transitions) ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
+::view-transition-group(pinch-photo){animation-duration:.55s;animation-timing-function:var(--spring);z-index:50}
+::view-transition-old(pinch-photo),::view-transition-new(pinch-photo){animation-duration:.3s;height:100%;object-fit:cover;overflow:clip}
+::view-transition-group(pinch-nav){animation:none;z-index:60}
+.nav{view-transition-name:pinch-nav}
+
+/* ---------- Breiten ---------- */
+@media(min-width:700px){
+  .nav-link,.nav-new{display:inline-flex}
+  .tabs{display:none}
+  main{padding-top:76px;padding-bottom:48px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-block:24px 36px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .home{padding-top:16px}
+  .search-row{max-width:none}
+  .cats{overflow:visible;-webkit-mask-image:none;mask-image:none;margin:40px 0 4px;padding:0}
+  .cats-in{width:auto;flex-wrap:wrap;gap:4px 30px;padding-right:0}
+  .cat{font-size:40px;letter-spacing:-.038em}
+  .list-info{margin:0 0 20px;font-size:15px}
+  .chips{overflow:visible;-webkit-mask-image:none;mask-image:none;margin:0 0 32px;padding:0}
+  .chips-in{width:auto;padding-right:0}
+  .chip{flex:1 1 auto;justify-content:center;height:38px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 20px}
+  .card h3{font-size:19px}
+  .badge{left:12px;top:12px;font-size:13px}
+  .badge.kitchen{bottom:12px}
+  .heart{top:12px;right:12px;width:40px;height:40px}
+  dialog:not(#cooking){width:min(600px,calc(100% - 48px));height:min(780px,calc(100% - 48px));border-radius:var(--r-xl);box-shadow:0 30px 80px #00000040}
+  dialog:not(#cooking)[open]{animation:dialog-in .55s var(--spring)}
+  dialog:not(#cooking).leaving{animation:dialog-out .25s var(--ease) forwards}
+  .ed-top{padding:12px 16px}
+  .ed-body{padding:24px 28px 32px}
+  .ed-foot{padding:12px 24px 18px}
+  .cook-top{padding:calc(env(safe-area-inset-top,0px) + 16px) 28px 14px}
+  .cook-title,.cook-count{font-size:20px}
+  .cook-prog{padding:0 28px 6px;gap:6px}
+  .cook-tabs{margin:14px 28px 6px;max-width:520px}
+  .cook-list{padding:12px 40px 40vh}
+  .cook-step{grid-template-columns:44px minmax(0,1fr);gap:20px;padding:24px 0}
+  .cook-step .n{width:44px;height:44px;font-size:17px}
+  .cook-step .t{font-size:20px;max-width:44em}
+  .cook-step.on .t{font-size:36px;line-height:1.22;letter-spacing:-.034em}
+  .use{font-size:15px;padding:6px 12px}
+  .cook-step.on .use{font-size:18px;padding:9px 14px}
+  .step-timers{margin:-8px 0 24px 64px}
+  .cook-ings{padding:8px 40px 32px}
+  .cook-ing{font-size:19px;padding:16px 0}
+  .cook-timers{padding:12px 28px 0}
+  .cook-controls{padding:14px 28px calc(16px + env(safe-area-inset-bottom,0px))}
+  .cook-controls .btn{min-height:62px;font-size:19px}
+  .timer-dock{bottom:24px}
+  .toast{bottom:32px}
+  .shop{padding-top:24px}
+  .shop-head h1{font-size:48px}
+}
+@keyframes dialog-in{from{opacity:0;transform:translateY(40px) scale(.96)}}
+@keyframes dialog-out{to{opacity:0;transform:translateY(24px) scale(.97)}}
+@media(min-width:700px) and (max-width:899px){.chip{font-size:14px;gap:6px;padding:0 12px 0 9px}}
+@media(min-width:900px){.badge.kitchen.has-short .k-full{display:inline}.badge.kitchen.has-short .k-short{display:none}}
+@media(min-width:760px){
+  /* Rezept: randloses Foto über die ganze Breite, das Blatt mit Titel gleitet darüber */
+  .nav-back{margin-left:-6px}
+  .nav-back span{display:inline}
+  .nav:not(.glass) .nav-back{width:auto;padding:0 14px 0 6px}
+  .nav-title{text-align:left;padding-left:14px}
+  body.on-detail .nav.scrolled .nav-cook{display:inline-flex}
+  body.on-detail .nav-lang{display:flex}
+  .hero,.hero.blank{aspect-ratio:auto;height:clamp(420px,74vh,820px);max-height:none}
+  .hero.blank{height:clamp(260px,40vh,420px)}
+  .sheet{max-width:1180px;margin:-120px auto 0;padding:48px 56px 0;border-radius:36px 36px 0 0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:64px;align-items:start}
+  .d-info{grid-column:1/-1;margin-bottom:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);column-gap:48px;align-items:end}
+  .d-info>*{grid-column:1}
+  .d-info .d-row{grid-column:2;grid-row:1/span 6;align-self:end;margin:0}
+  .d-cook{display:inline-flex;min-height:56px}
+  .d-row .btn.small{min-height:70px;font-size:13px}
+  .ings-col{grid-column:1;align-self:stretch;min-width:0}
+  .ings{margin:0;background:var(--tile);border-radius:var(--r-xl);padding:24px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
+  .ings .seg{background:var(--bg)}
+  .ings .stepper{background:var(--bg)}
+  .ings .ing{border-top-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
+  .steps{grid-column:2;margin:0}
+  .steps h2{font-size:28px;margin-bottom:12px}
+  .step{grid-template-columns:36px minmax(0,1fr);gap:18px;padding:20px 0}
+  .step-n{width:36px;height:36px;font-size:15px}
+  .step p{font-size:19px;line-height:1.55}
+  .browse{grid-column:1/-1;margin-top:56px}
+  .cta-bar{display:none}
+  body.on-detail .timer-dock{bottom:24px}
+  .shop-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:0 48px;align-items:start}
+  .shop-recipes{position:sticky;top:84px}
+}
+@media(min-width:760px) and (max-width:999px){
+  .sheet{margin-top:-80px;padding:36px 32px 0;grid-template-columns:minmax(260px,300px) minmax(0,1fr);column-gap:36px;border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .d-info{display:block;margin-bottom:36px}
+  .d-info .d-row{margin-top:24px;max-width:480px}
+  .ings{padding:20px}
+  .step p{font-size:17px}
+}
+@media(min-width:960px){
+  .cook{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;grid-template-areas:"top top" "prog prog" "list ings" "hint ings" "timers ings" "controls ings"}
+  .cook-top{grid-area:top}
+  .cook-prog{grid-area:prog}
+  .cook-tabs{display:none}
+  .cook-list{grid-area:list}
+  .cook .cook-list[hidden]{display:block!important}
+  .cook-hint{grid-area:hint}
+  .cook-timers{grid-area:timers}
+  .cook-controls{grid-area:controls}
+  .cook-ings{grid-area:ings;margin:8px 20px 20px 0;padding:24px 28px;border-radius:var(--r-xl);background:var(--tile)}
+  .cook .cook-ings[hidden]{display:block!important}
+  .cook-ings-h{display:block}
+  .cook-ing{font-size:17px;border-top-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
+}
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+  .cat{font-size:48px}
+}
+
+/* ---------- Weniger Bewegung: alles still ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* ---------- Drucken: nur das Rezept, schwarz auf weiß, Foto klein neben dem Titel ---------- */
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#ffffff;--tile:#ffffff;--ink:#000000;--muted:#444444;--faint:#777777;--line:#cccccc;--line-strong:#999999;--accent-text:#000000;--tint:#f0f0f0;color-scheme:light;padding:0}
+  @page{margin:14mm}
+  body{background:#ffffff;font-size:11pt}
+  .nav,.tabs,footer,.cta-bar,.browse,.d-row,.fine,.timer-dock,.toast,dialog,.stepper,.seg,.ing input,.heart,.splash,.login,.acct,.mine,.shop-add{display:none!important}
+  main,body.on-detail main{padding:0}
+  .detail{display:block}
+  .hero,.hero.blank{float:right;width:50mm;height:50mm;aspect-ratio:auto;max-height:none;margin:0 0 6mm 8mm;border-radius:4mm}
+  .hero.blank{display:none}
+  .sheet{display:block;max-width:none;margin:0;padding:0;border-radius:0;background:none}
+  .d-info{display:block;margin:0}
+  .d-info h1{font-size:22pt;margin:2mm 0 3mm}
+  .d-tag{font-size:12pt}
+  .trait{border:1px solid var(--line-strong);background:none}
+  .ings-col{clear:both}
+  .ings{position:static;max-height:none;overflow:visible;margin:8mm 0 0;padding:0;border-radius:0;background:none}
+  #ingredient-list{columns:2;column-gap:10mm}
+  .ing{break-inside:avoid;padding:1.6mm 0;font-size:10.5pt;cursor:auto}
+  .steps{margin:8mm 0 0}
+  .step{break-inside:avoid;padding:2.2mm 0}
+  .step-n{border:1px solid var(--line-strong);background:none}
+  .step p,.note,.src{max-width:none}
+  .step p{font-size:10.5pt}
+  .note{break-inside:avoid;border:1px solid var(--line);background:none}
+  .src a{color:#000000;text-decoration:none}
+  .src a::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
+}
+.shop-all{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:18px 0;font-size:15px;font-weight:600;color:var(--accent-text)}
+/* Hinweis und laufende Timer teilen sich den unteren Rand: der Hinweis weicht nach oben aus */
+body.has-timers .toast{bottom:calc(148px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){body.has-timers .toast{bottom:84px}}
+/* Lange Titel in Leiste und Kochmodus: zwei Zeilen statt abgeschnitten */
+.nav-title,.cook-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere;hyphens:auto}
+.nav-title{height:auto;max-height:40px;font-size:15px;line-height:1.2}
+.cook-title{font-size:16px;line-height:1.2}
+@media(min-width:700px){.nav-title{font-size:17px}.cook-title{font-size:20px}}
+/* Sehr lange Schritte im Kochmodus etwas kleiner, damit Mengen und Timer sichtbar bleiben */
+.cook-step.on.long .t{font-size:22px;line-height:1.32}
+@media(min-width:700px){.cook-step.on.long .t{font-size:30px}}
+/* Laufende Timer schweben unten: Platz lassen, damit sie nichts verdecken */
+body.has-timers:not(.on-detail) main{padding-bottom:calc(168px + env(safe-area-inset-bottom,0px))}
+body.has-timers.on-detail .browse{padding-bottom:72px}
+@media(min-width:700px){body.has-timers:not(.on-detail) main{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -590,7 +684,7 @@ let access=null;
 try{access=JSON.parse(document.getElementById('access-data').textContent);}catch{}
 const LOCK=window.PINCH_LOCK||null;
 const PAGE_HEAD="<title>Pinch</title>\n<meta name=\"description\" content=\"Pinch – Konstantins Rezepte. Suchen, Portionen anpassen, Schritt für Schritt kochen.\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Pinch\">\n<link rel=\"apple-touch-icon\" href=\"icon-180.png\">\n<link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"icon-192.png\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap\">";
-const SHELL="<header class=\"nav glass\" id=\"nav\"><div class=\"wrap nav-in\">\n  <a class=\"nav-brand\" href=\"#\" data-go=\"\" aria-label=\"Pinch – zur Rezeptübersicht\" data-i18n-label=\"home\">\n    <svg viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" fill=\"none\" aria-hidden=\"true\">\n      <g transform=\"rotate(-135 23 16)\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 12h12l1.4 12.5a3 3 0 0 1-3 3.5h-8.8a3 3 0 0 1-3-3.5z\"/><path d=\"M17 12a6 6 0 0 1 12 0\"/></g>\n      <circle cx=\"11\" cy=\"29\" r=\"2.2\" fill=\"var(--accent)\"/><circle cx=\"16.5\" cy=\"33.5\" r=\"2\" fill=\"var(--accent)\"/><circle cx=\"7.5\" cy=\"35\" r=\"1.7\" fill=\"var(--accent)\"/>\n    </svg>\n    <span>pinch</span>\n  </a>\n  <a class=\"nav-back\" href=\"#\" data-go=\"\" aria-label=\"Zurück zur Übersicht\" data-i18n-label=\"backHome\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14.5 5.5-6.5 6.5 6.5 6.5\"/></svg><span data-i18n=\"recipesTitle\">Rezepte</span></a>\n  <button class=\"nav-title\" id=\"nav-title\" tabindex=\"-1\" aria-hidden=\"true\"></button>\n  <div class=\"nav-right\">\n    <button class=\"nav-link\" data-tab=\"home\" data-i18n=\"recipesTitle\">Rezepte</button>\n    <button class=\"nav-link\" data-tab=\"fav\" data-i18n=\"favorites\">Favoriten</button>\n    <button class=\"nav-link\" data-tab=\"shop\"><span data-i18n=\"shopping\">Einkaufsliste</span><i class=\"tab-n\" hidden></i></button>\n    <button class=\"nav-lang\" id=\"nav-lang\" data-i18n-label=\"langSwitch\"><span data-l=\"de\">DE</span><span data-l=\"en\">EN</span></button>\n    <button class=\"nav-icon nav-up\" id=\"nav-up\" aria-label=\"Nach oben springen\" data-i18n-label=\"up\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5m-6 6 6-6 6 6\"/></svg></button>\n    <button class=\"nav-icon nav-edit edit-only\" id=\"nav-edit\" aria-label=\"Rezept bearbeiten\" data-i18n-label=\"edit\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"m13.5 6.5 4 4\"/></svg></button>\n    <button class=\"nav-icon nav-fav\" id=\"nav-fav\" aria-label=\"Als Favorit speichern\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg></button>\n    <button class=\"nav-pill nav-cook\" data-cook data-i18n=\"cook\">Kochmodus</button>\n    <button class=\"nav-pill nav-new edit-only\" data-new><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span data-i18n=\"newRecipe\">Neues Rezept</span></button>\n  </div>\n</div></header>\n<main id=\"app\" lang=\"de\"></main>\n<footer class=\"wrap\"><div class=\"foot\"><span data-i18n=\"foot\">Pinch · Konstantins Rezepte</span><span id=\"foot-count\"></span></div></footer>\n<nav class=\"tabs\" aria-label=\"Bereiche\" data-i18n-label=\"sections\">\n  <button data-tab=\"home\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11.2 12 4l8 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/></svg><span data-i18n=\"recipesTitle\">Rezepte</span></button>\n  <button data-tab=\"fav\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg><span data-i18n=\"favorites\">Favoriten</span></button>\n  <button data-tab=\"shop\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 9.5h15l-1.4 8.8a2 2 0 0 1-2 1.7H7.9a2 2 0 0 1-2-1.7z\"/><path d=\"M8.5 9.5 12 4l3.5 5.5\"/></svg><span data-i18n=\"shopTab\">Einkauf</span><i class=\"tab-n\" hidden></i></button>\n  <button class=\"add-tab edit-only\" data-new aria-label=\"Neues Rezept\" data-i18n-label=\"newRecipe\"><i><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></i></button>\n</nav>\n<div class=\"login\" id=\"login\" hidden><form class=\"login-in\" id=\"login-form\" method=\"post\" action=\"#\">\n  <svg viewBox=\"0 0 40 40\" width=\"64\" height=\"64\" fill=\"none\" aria-hidden=\"true\"><g transform=\"rotate(-135 23 16)\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 12h12l1.4 12.5a3 3 0 0 1-3 3.5h-8.8a3 3 0 0 1-3-3.5z\"/><path d=\"M17 12a6 6 0 0 1 12 0\"/></g><circle cx=\"11\" cy=\"29\" r=\"2.2\" fill=\"var(--accent)\"/><circle cx=\"16.5\" cy=\"33.5\" r=\"2\" fill=\"var(--accent)\"/><circle cx=\"7.5\" cy=\"35\" r=\"1.7\" fill=\"var(--accent)\"/></svg>\n  <h1 data-i18n=\"loginTitle\">Anmelden</h1>\n  <p class=\"login-sub\" data-i18n=\"loginSub\">Konstantins Rezepte sind privat. Melde dich mit deinem Zugang an.</p>\n  <input id=\"login-name\" name=\"username\" autocomplete=\"username\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\" maxlength=\"40\" placeholder=\"Name\" aria-label=\"Name\" data-i18n-ph=\"loginName\" data-i18n-label=\"loginName\" required>\n  <input id=\"login-pass\" name=\"password\" type=\"password\" autocomplete=\"current-password\" maxlength=\"80\" placeholder=\"Passwort\" aria-label=\"Passwort\" data-i18n-ph=\"loginPass\" data-i18n-label=\"loginPass\" required>\n  <p class=\"login-msg\" id=\"login-msg\" role=\"alert\"></p>\n  <button class=\"btn primary\" id=\"login-go\" type=\"submit\" data-i18n=\"loginGo\">Anmelden</button>\n</form></div>\n<div class=\"timer-dock\" id=\"timer-dock\"></div>\n<div class=\"toast\" id=\"toast\" role=\"status\" hidden></div>\n<dialog id=\"cooking\" aria-label=\"Kochmodus\" data-i18n-label=\"cook\"><div id=\"cook-content\"></div></dialog>\n<dialog id=\"access\" aria-labelledby=\"ac-title\"><div class=\"ed\">\n  <div class=\"ed-top\"><button type=\"button\" class=\"icon-btn\" id=\"ac-close\" aria-label=\"Schließen\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button><h2 id=\"ac-title\">Zugänge</h2><span></span></div>\n  <div class=\"ed-body\">\n    <p class=\"fld-note\" id=\"ac-intro\"></p>\n    <div class=\"import ac-new\" id=\"ac-new\" hidden><span class=\"imp-title\" id=\"ac-new-title\"></span><pre id=\"ac-new-text\"></pre><small>Das Passwort wird nirgends gespeichert und lässt sich später nicht mehr anzeigen. Gib es jetzt weiter.</small><div class=\"imp-row\"><button type=\"button\" class=\"btn ghost small\" id=\"ac-copy\">Text kopieren</button><button type=\"button\" class=\"btn ghost small\" id=\"ac-done\">Fertig</button></div></div>\n    <div id=\"ac-list\"></div>\n    <form id=\"ac-form\" class=\"ac-form\" novalidate autocomplete=\"off\">\n      <h3 id=\"ac-form-title\">Neuer Zugang</h3>\n      <label class=\"fld\"><span>Name</span><input id=\"ac-name\" maxlength=\"40\" autocomplete=\"off\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\"></label>\n      <div class=\"fld\"><span>Passwort</span><small>Mindestens 10 Zeichen. Freunde tippen es nur einmal: Das iPhone bietet an, es zu sichern, und füllt es danach mit Face ID aus.</small><div class=\"ac-pw\"><input id=\"ac-pass\" aria-label=\"Passwort\" maxlength=\"80\" autocomplete=\"off\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\"><button type=\"button\" class=\"btn ghost small\" id=\"ac-suggest\">Vorschlag</button></div></div>\n      <div class=\"imp-row\"><button class=\"btn primary small\" id=\"ac-add\" type=\"submit\">Zugang anlegen</button><button type=\"button\" class=\"btn ghost small\" id=\"ac-cancel\" hidden>Abbrechen</button></div>\n    </form>\n  </div>\n  <div class=\"ed-foot\"><p id=\"ac-status\" role=\"status\"></p></div>\n</div></dialog>\n<dialog id=\"editor\" aria-labelledby=\"ed-title\"><form id=\"ed-form\" class=\"ed\" novalidate>\n  <div class=\"ed-top\"><button type=\"button\" class=\"icon-btn\" id=\"ed-close\" aria-label=\"Schließen\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button><h2 id=\"ed-title\">Neues Rezept</h2><span></span></div>\n  <div class=\"ed-body\">\n    <div class=\"import\" id=\"ed-import\" hidden>\n      <span class=\"imp-title\">Automatisch erkennen</span>\n      <small>Wähle Screenshots, Fotos oder ein PDF des Rezepts, oder füge den Rezepttext ein. Claude füllt das Formular aus; du prüfst und speicherst. Bei einem Link: Website als PDF sichern oder Screenshots machen.</small>\n      <div class=\"imp-row\"><label class=\"btn ghost small\" id=\"imp-shot-label\">Bild oder PDF wählen<input id=\"imp-shot\" type=\"file\" accept=\"image/*,application/pdf,.pdf\" multiple class=\"sr\"></label></div>\n      <textarea id=\"imp-text\" rows=\"3\" placeholder=\"Rezepttext hier einfügen\" aria-label=\"Rezepttext zum Erkennen\"></textarea>\n      <div class=\"imp-row\"><button type=\"button\" class=\"btn ghost small\" id=\"imp-run\">Text erkennen</button><button type=\"button\" class=\"btn ghost small\" id=\"imp-stop\" hidden>Abbrechen</button></div>\n      <p id=\"imp-status\" role=\"status\"></p>\n    </div>\n    <label class=\"fld\"><span>Name</span><input id=\"f-name\" maxlength=\"80\" autocomplete=\"off\"></label>\n    <div class=\"fld-row\">\n      <label class=\"fld\"><span>Kategorie</span><select id=\"f-category\"></select></label>\n      <label class=\"fld\"><span>Küche</span><select id=\"f-cuisine\"></select></label>\n    </div>\n    <div class=\"fld-row three\">\n      <label class=\"fld\"><span>Portionen</span><input id=\"f-portions\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"100\"></label>\n      <label class=\"fld\"><span>Gesamt (Min.)</span><input id=\"f-time\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"14400\" placeholder=\"z. B. 90\"></label>\n      <label class=\"fld\"><span>Aktiv (Min.)</span><input id=\"f-active\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"14400\" placeholder=\"z. B. 30\"></label>\n    </div>\n    <p class=\"fld-note\">Gesamt zählt Warte-, Geh-, Kühl- und Backzeiten mit. Aktiv ist die reine Arbeitszeit; leer lassen, wenn beides gleich ist.</p>\n    <label class=\"fld\"><span>Kurzbeschreibung</span><input id=\"f-tag\" placeholder=\"z. B. Knusprig · schnell\" maxlength=\"80\" autocomplete=\"off\"></label>\n    <label class=\"fld\"><span>Quelle</span><small>Link zum Originalrezept oder Video, falls es einen gibt.</small><input id=\"f-source\" type=\"url\" inputmode=\"url\" placeholder=\"https://…\" maxlength=\"300\" autocomplete=\"off\"></label>\n    <div class=\"fld\"><span>Merkmale</span><small>„Schnell“ vergibt die Seite selbst, wenn die Gesamtzeit höchstens 30 Minuten beträgt.</small><div class=\"checks\"><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-vegetarisch\"><span>Vegetarisch</span></label><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-gaeste\"><span>Für Gäste</span></label><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-vorbereiten\"><span>Gut vorzubereiten</span></label></div></div>\n    <div class=\"fld\"><span>Foto des Gerichts</span><small>JPG oder PNG. Aus einem PDF wird das Foto automatisch übernommen.</small><div class=\"photo-row\"><img id=\"f-photo-preview\" alt=\"\" hidden><label class=\"btn ghost small\">Foto wählen<input id=\"f-photo\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\" class=\"sr\"></label><button type=\"button\" class=\"btn ghost small\" id=\"f-photo-remove\" hidden>Entfernen</button></div><p id=\"f-photo-status\" class=\"fld-note\" role=\"status\"></p></div>\n    <label class=\"fld\"><span>Zutaten</span><small>Eine pro Zeile, Menge zuerst: 200 g Mehl · 2 EL Olivenöl · Salz</small><textarea id=\"f-ingredients\" rows=\"7\"></textarea></label>\n    <div id=\"f-parse\" class=\"parse\" aria-live=\"polite\"></div>\n    <label class=\"fld\"><span>Zubereitung</span><small>Ein Schritt pro Zeile.</small><textarea id=\"f-steps\" rows=\"7\"></textarea></label>\n    <label class=\"fld\"><span>Notiz</span><textarea id=\"f-note\" rows=\"2\"></textarea></label>\n    <button type=\"button\" class=\"link-danger\" id=\"ed-delete\" hidden>Rezept löschen</button>\n  </div>\n  <div class=\"ed-foot\"><p id=\"ed-status\" role=\"status\"></p><button class=\"btn primary\" id=\"ed-save\" type=\"submit\">Speichern</button></div>\n</form></dialog>";
+const SHELL="<header class=\"nav glass\" id=\"nav\"><div class=\"wrap nav-in\">\n  <a class=\"nav-brand\" href=\"#\" data-go=\"\" aria-label=\"Pinch – zur Rezeptübersicht\" data-i18n-label=\"home\">\n    <svg viewBox=\"0 0 40 40\" width=\"32\" height=\"32\" fill=\"none\" aria-hidden=\"true\">\n      <g transform=\"rotate(-135 23 16)\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 12h12l1.4 12.5a3 3 0 0 1-3 3.5h-8.8a3 3 0 0 1-3-3.5z\"/><path d=\"M17 12a6 6 0 0 1 12 0\"/></g>\n      <circle cx=\"11\" cy=\"29\" r=\"2.2\" fill=\"var(--accent)\"/><circle cx=\"16.5\" cy=\"33.5\" r=\"2\" fill=\"var(--accent)\"/><circle cx=\"7.5\" cy=\"35\" r=\"1.7\" fill=\"var(--accent)\"/>\n    </svg>\n    <span>pinch</span>\n  </a>\n  <a class=\"nav-back\" href=\"#\" data-go=\"\" aria-label=\"Zurück zur Übersicht\" data-i18n-label=\"backHome\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m14.5 5.5-6.5 6.5 6.5 6.5\"/></svg><span data-i18n=\"recipesTitle\">Rezepte</span></a>\n  <button class=\"nav-title\" id=\"nav-title\" tabindex=\"-1\" aria-hidden=\"true\"></button>\n  <div class=\"nav-right\">\n    <button class=\"nav-link\" data-tab=\"home\" data-i18n=\"recipesTitle\">Rezepte</button>\n    <button class=\"nav-link\" data-tab=\"fav\" data-i18n=\"favorites\">Favoriten</button>\n    <button class=\"nav-link\" data-tab=\"shop\"><span data-i18n=\"shopping\">Einkaufsliste</span><i class=\"tab-n\" hidden></i></button>\n    <button class=\"nav-lang\" id=\"nav-lang\" data-i18n-label=\"langSwitch\"><span data-l=\"de\">DE</span><span data-l=\"en\">EN</span></button>\n    <button class=\"nav-icon nav-up\" id=\"nav-up\" aria-label=\"Nach oben springen\" data-i18n-label=\"up\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19V5m-6 6 6-6 6 6\"/></svg></button>\n    <button class=\"nav-icon nav-edit edit-only\" id=\"nav-edit\" aria-label=\"Rezept bearbeiten\" data-i18n-label=\"edit\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"m13.5 6.5 4 4\"/></svg></button>\n    <button class=\"nav-icon nav-fav\" id=\"nav-fav\" aria-label=\"Als Favorit speichern\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg></button>\n    <button class=\"nav-pill nav-cook\" data-cook data-i18n=\"cook\">Kochmodus</button>\n    <button class=\"nav-pill nav-new edit-only\" data-new><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span data-i18n=\"newRecipe\">Neues Rezept</span></button>\n  </div>\n</div></header>\n<main id=\"app\" lang=\"de\"></main>\n<footer class=\"wrap\"><div class=\"foot\"><span data-i18n=\"foot\">Pinch · Konstantins Rezepte</span><span id=\"foot-count\"></span></div></footer>\n<nav class=\"tabs\" aria-label=\"Bereiche\" data-i18n-label=\"sections\">\n  <button data-tab=\"home\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 11.2 12 4l8 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/></svg><span data-i18n=\"recipesTitle\">Rezepte</span></button>\n  <button data-tab=\"fav\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg><span data-i18n=\"favorites\">Favoriten</span></button>\n  <button data-tab=\"shop\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 9.5h15l-1.4 8.8a2 2 0 0 1-2 1.7H7.9a2 2 0 0 1-2-1.7z\"/><path d=\"M8.5 9.5 12 4l3.5 5.5\"/></svg><span data-i18n=\"shopTab\">Einkauf</span><i class=\"tab-n\" hidden></i></button>\n  <button class=\"add-tab edit-only\" data-new aria-label=\"Neues Rezept\" data-i18n-label=\"newRecipe\"><i><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></i></button>\n</nav>\n<div class=\"login\" id=\"login\" hidden><form class=\"login-in\" id=\"login-form\" method=\"post\" action=\"#\">\n  <span class=\"login-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 40 40\" width=\"56\" height=\"56\" fill=\"none\"><g transform=\"rotate(-135 23 16)\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 12h12l1.4 12.5a3 3 0 0 1-3 3.5h-8.8a3 3 0 0 1-3-3.5z\"/><path d=\"M17 12a6 6 0 0 1 12 0\"/></g><circle cx=\"11\" cy=\"29\" r=\"2.2\"/><circle cx=\"16.5\" cy=\"33.5\" r=\"2\"/><circle cx=\"7.5\" cy=\"35\" r=\"1.7\"/></svg></span>\n  <h1 data-i18n=\"loginTitle\">Anmelden</h1>\n  <p class=\"login-sub\" data-i18n=\"loginSub\">Konstantins Rezepte sind privat. Melde dich mit deinem Zugang an.</p>\n  <div class=\"login-group\">\n   <input id=\"login-name\" name=\"username\" autocomplete=\"username\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\" maxlength=\"40\" placeholder=\"Name\" aria-label=\"Name\" data-i18n-ph=\"loginName\" data-i18n-label=\"loginName\" required>\n   <input id=\"login-pass\" name=\"password\" type=\"password\" autocomplete=\"current-password\" maxlength=\"80\" placeholder=\"Passwort\" aria-label=\"Passwort\" data-i18n-ph=\"loginPass\" data-i18n-label=\"loginPass\" required>\n  </div>\n  <p class=\"login-msg\" id=\"login-msg\" role=\"alert\"></p>\n  <button class=\"btn primary\" id=\"login-go\" type=\"submit\" data-i18n=\"loginGo\">Anmelden</button>\n  <p class=\"login-note\" id=\"login-note\"></p>\n</form></div>\n<div class=\"timer-dock\" id=\"timer-dock\"></div>\n<div class=\"toast\" id=\"toast\" role=\"status\" hidden></div>\n<dialog id=\"cooking\" aria-label=\"Kochmodus\" data-i18n-label=\"cook\"><div id=\"cook-content\"></div></dialog>\n<dialog id=\"access\" aria-labelledby=\"ac-title\"><div class=\"ed\">\n  <div class=\"ed-top\"><button type=\"button\" class=\"icon-btn\" id=\"ac-close\" aria-label=\"Schließen\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button><h2 id=\"ac-title\">Zugänge</h2><span></span></div>\n  <div class=\"ed-body\">\n    <p class=\"fld-note\" id=\"ac-intro\"></p>\n    <div class=\"import ac-new\" id=\"ac-new\" hidden><span class=\"imp-title\" id=\"ac-new-title\"></span><pre id=\"ac-new-text\"></pre><small>Das Passwort wird nirgends gespeichert und lässt sich später nicht mehr anzeigen. Gib es jetzt weiter.</small><div class=\"imp-row\"><button type=\"button\" class=\"btn ghost small\" id=\"ac-copy\">Text kopieren</button><button type=\"button\" class=\"btn ghost small\" id=\"ac-done\">Fertig</button></div></div>\n    <div id=\"ac-list\"></div>\n    <form id=\"ac-form\" class=\"ac-form\" novalidate autocomplete=\"off\">\n      <h3 id=\"ac-form-title\">Neuer Zugang</h3>\n      <label class=\"fld\"><span>Name</span><input id=\"ac-name\" maxlength=\"40\" autocomplete=\"off\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\"></label>\n      <div class=\"fld\"><span>Passwort</span><small>Mindestens 10 Zeichen. Freunde tippen es nur einmal: Das iPhone bietet an, es zu sichern, und füllt es danach mit Face ID aus.</small><div class=\"ac-pw\"><input id=\"ac-pass\" aria-label=\"Passwort\" maxlength=\"80\" autocomplete=\"off\" autocapitalize=\"none\" autocorrect=\"off\" spellcheck=\"false\"><button type=\"button\" class=\"btn ghost small\" id=\"ac-suggest\">Vorschlag</button></div></div>\n      <div class=\"imp-row\"><button class=\"btn primary small\" id=\"ac-add\" type=\"submit\">Zugang anlegen</button><button type=\"button\" class=\"btn ghost small\" id=\"ac-cancel\" hidden>Abbrechen</button></div>\n    </form>\n  </div>\n  <div class=\"ed-foot\"><p id=\"ac-status\" role=\"status\"></p></div>\n</div></dialog>\n<dialog id=\"editor\" aria-labelledby=\"ed-title\"><form id=\"ed-form\" class=\"ed\" novalidate>\n  <div class=\"ed-top\"><button type=\"button\" class=\"icon-btn\" id=\"ed-close\" aria-label=\"Schließen\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button><h2 id=\"ed-title\">Neues Rezept</h2><span></span></div>\n  <div class=\"ed-body\">\n    <div class=\"import\" id=\"ed-import\" hidden>\n      <span class=\"imp-title\">Rezept übernehmen</span>\n      <p class=\"imp-lead\">Woher stammt das Rezept? Claude liest es aus und füllt das Formular. Danach prüfst du jedes Feld und speicherst.</p>\n      <div class=\"imp-src\" role=\"group\" aria-label=\"Quelle des Rezepts\">\n        <button type=\"button\" data-src=\"shot\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13\" rx=\"3\"/><path d=\"M9 6.5 10.3 4h3.4L15 6.5\"/><circle cx=\"12\" cy=\"13\" r=\"3.2\"/></svg>Foto</button>\n        <button type=\"button\" data-src=\"link\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></svg>Link</button>\n        <button type=\"button\" data-src=\"video\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5.5\" width=\"17\" height=\"13\" rx=\"3.5\"/><path d=\"m10.5 9.3 4.2 2.7-4.2 2.7z\"/></svg>Video</button>\n        <button type=\"button\" data-src=\"text\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6.5h14M5 11h14M5 15.5h9\"/></svg>Text</button>\n      </div>\n      <div class=\"imp-panel\" data-panel=\"shot\">\n        <ol class=\"imp-how\"><li>Mach Screenshots vom Rezept oder fotografiere die Seite im Kochbuch.</li><li>Wähle bis zu vier Bilder oder ein PDF aus. Das Erkennen beginnt sofort.</li></ol>\n        <div class=\"imp-row\"><label class=\"btn ghost small\" id=\"imp-shot-label\">Bild oder PDF wählen<input id=\"imp-shot\" type=\"file\" accept=\"image/*,application/pdf,.pdf\" multiple class=\"sr\"></label></div>\n      </div>\n      <div class=\"imp-panel\" data-panel=\"link\" hidden>\n        <ol class=\"imp-how\"><li>Füge den Link ein und tippe auf „Als Quelle eintragen“.</li><li>Websites kann Pinch nicht selbst öffnen. Sichere die Seite als PDF (Teilen oder Drucken, dann „Als PDF sichern“) oder mach Screenshots und wähle sie hier aus.</li><li>Oder kopiere den Rezepttext und füge ihn unter „Text“ ein.</li></ol>\n        <input id=\"imp-link\" type=\"url\" inputmode=\"url\" placeholder=\"https://…\" maxlength=\"300\" autocomplete=\"off\" aria-label=\"Link zum Rezept\">\n        <div class=\"imp-row\"><button type=\"button\" class=\"btn ghost small\" id=\"imp-link-use\">Als Quelle eintragen</button><label class=\"btn ghost small\" id=\"imp-link-label\">PDF oder Screenshots wählen<input id=\"imp-link-file\" type=\"file\" accept=\"image/*,application/pdf,.pdf\" multiple class=\"sr\"></label></div>\n      </div>\n      <div class=\"imp-panel\" data-panel=\"video\" hidden>\n        <ol class=\"imp-how\"><li>YouTube: Öffne die Beschreibung und tippe unten auf „Transkript anzeigen“. Kopiere Beschreibung oder Untertitel (am Computer geht das am leichtesten).</li><li>Instagram: In der App lässt sich die Beschreibung oft nicht kopieren. Öffne den Beitrag im Browser und kopiere sie dort.</li><li>Steht das Rezept nur im Video, mach Screenshots von Zutaten und Schritten und wähle sie unter „Foto“.</li></ol>\n        <input id=\"imp-video-link\" type=\"url\" inputmode=\"url\" placeholder=\"Link zum Video (optional)\" maxlength=\"300\" autocomplete=\"off\" aria-label=\"Link zum Video\">\n        <textarea id=\"imp-video-text\" rows=\"4\" placeholder=\"Beschreibung oder Untertitel hier einfügen\" aria-label=\"Beschreibung oder Untertitel des Videos\"></textarea>\n      </div>\n      <div class=\"imp-panel\" data-panel=\"text\" hidden>\n        <ol class=\"imp-how\"><li>Kopiere das Rezept aus einer Nachricht, einer Notiz oder von einer Website und füge es unten ein.</li></ol>\n        <textarea id=\"imp-text\" rows=\"5\" placeholder=\"Rezepttext hier einfügen\" aria-label=\"Rezepttext zum Erkennen\"></textarea>\n      </div>\n      <div class=\"imp-row\" id=\"imp-go\" hidden><button type=\"button\" class=\"btn primary small\" id=\"imp-run\">Rezept erkennen</button><button type=\"button\" class=\"btn ghost small\" id=\"imp-stop\" hidden>Abbrechen</button></div>\n      <p id=\"imp-status\" role=\"status\"></p>\n    </div>\n    <label class=\"fld\"><span>Name</span><input id=\"f-name\" maxlength=\"80\" autocomplete=\"off\"></label>\n    <div class=\"fld-row\">\n      <label class=\"fld\"><span>Kategorie</span><select id=\"f-category\"></select></label>\n      <label class=\"fld\"><span>Küche</span><select id=\"f-cuisine\"></select></label>\n    </div>\n    <div class=\"fld-row three\">\n      <label class=\"fld\"><span>Portionen</span><input id=\"f-portions\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"100\"></label>\n      <label class=\"fld\"><span>Gesamt (Min.)</span><input id=\"f-time\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"14400\" placeholder=\"z. B. 90\"></label>\n      <label class=\"fld\"><span>Aktiv (Min.)</span><input id=\"f-active\" type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"14400\" placeholder=\"z. B. 30\"></label>\n    </div>\n    <p class=\"fld-note\">Gesamt zählt Warte-, Geh-, Kühl- und Backzeiten mit. Aktiv ist die reine Arbeitszeit; leer lassen, wenn beides gleich ist.</p>\n    <label class=\"fld\"><span>Kurzbeschreibung</span><input id=\"f-tag\" placeholder=\"z. B. Knusprig · schnell\" maxlength=\"80\" autocomplete=\"off\"></label>\n    <label class=\"fld\"><span>Quelle</span><small>Link zum Originalrezept oder Video, falls es einen gibt.</small><input id=\"f-source\" type=\"url\" inputmode=\"url\" placeholder=\"https://…\" maxlength=\"300\" autocomplete=\"off\"></label>\n    <div class=\"fld\"><span>Merkmale</span><small>„Schnell“ vergibt die Seite selbst, wenn die Gesamtzeit höchstens 30 Minuten beträgt.</small><div class=\"checks\"><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-vegetarisch\"><span>Vegetarisch</span></label><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-gaeste\"><span>Für Gäste</span></label><label class=\"check\"><input type=\"checkbox\" id=\"f-trait-vorbereiten\"><span>Gut vorzubereiten</span></label></div></div>\n    <div class=\"fld\"><span>Foto des Gerichts</span><small>JPG oder PNG. Aus einem PDF wird das Foto automatisch übernommen.</small><div class=\"photo-row\"><img id=\"f-photo-preview\" alt=\"\" hidden><label class=\"btn ghost small\">Foto wählen<input id=\"f-photo\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\" class=\"sr\"></label><button type=\"button\" class=\"btn ghost small\" id=\"f-photo-remove\" hidden>Entfernen</button></div><p id=\"f-photo-status\" class=\"fld-note\" role=\"status\"></p></div>\n    <label class=\"fld\"><span>Zutaten</span><small>Eine pro Zeile, Menge zuerst: 200 g Mehl · 2 EL Olivenöl · Salz</small><textarea id=\"f-ingredients\" rows=\"7\"></textarea></label>\n    <div id=\"f-parse\" class=\"parse\" aria-live=\"polite\"></div>\n    <label class=\"fld\"><span>Zubereitung</span><small>Ein Schritt pro Zeile.</small><textarea id=\"f-steps\" rows=\"7\"></textarea></label>\n    <label class=\"fld\"><span>Notiz</span><textarea id=\"f-note\" rows=\"2\"></textarea></label>\n    <button type=\"button\" class=\"link-danger\" id=\"ed-delete\" hidden>Rezept löschen</button>\n  </div>\n  <div class=\"ed-foot\"><p id=\"ed-status\" role=\"status\"></p><button class=\"btn primary\" id=\"ed-save\" type=\"submit\">Speichern</button></div>\n</form></dialog>";
 document.body.insertAdjacentHTML('beforeend',SHELL);
 
 // ---------- Startbild: blaue Fläche mit Logo, nur auf der öffentlichen Website (zum Testen: ?splash) ----------
@@ -650,9 +744,9 @@ const STR={
   loginTitle:'Anmelden',loginSub:'Konstantins Rezepte sind privat. Melde dich mit deinem Zugang an.',loginName:'Name',loginPass:'Passwort',loginGo:'Anmelden',loginBusy:'Wird geprüft …',loginBad:'Name oder Passwort stimmt nicht.',loginOld:'Dieser Browser ist für die Anmeldung zu alt. Bitte aktualisiere ihn.',loginAs:'Angemeldet als ',logout:'Abmelden',
   filter:'Filter',filterReset:'Zurücksetzen',share:'Rezept teilen',shareShort:'Teilen',print:'Drucken',linkCopied:'Link kopiert',linkManual:'Link zum Kopieren:',printOff:'Drucken geht in dieser Ansicht nicht.',openSite:'Rezept auf der Website öffnen',
   timerStart:'Timer starten: ',timerStop:'Timer beenden',timerDone:'Fertig',timerOpen:'Zum Schritt springen',timers:'Laufende Timer',stepN:'Schritt ',
-  speak:'Schritte vorlesen',tapHint:'Tippe rechts für weiter, links für zurück.',jumpStep:'Zu Schritt ',
+  speak:'Schritte vorlesen',tapHint:'Tippe rechts für weiter, links für zurück.',swipeHint:'Tippe rechts für weiter, links für zurück – oder wische zur Seite.',jumpStep:'Zu Schritt ',
   mine:'Für mich',cookedBtn:'Heute gekocht',cookedNone:'Noch nicht gekocht',cookedN:'× gekocht',cookedLast:'zuletzt am ',cookedToast:'Als gekocht vermerkt',undo:'Rückgängig',myNote:'Meine Notiz',myNotePh:'Was du beim nächsten Mal anders machst',mineHint:'Vermerk und Notiz sind nur auf diesem Gerät gespeichert.',
-  shopping:'Einkaufsliste',shopTab:'Einkauf',shopAdd:'Auf die Einkaufsliste',shopOn:'Auf der Einkaufsliste',shopChange:'Menge auf der Einkaufsliste anpassen',shopAddShort:'Einkaufsliste',shopOnShort:'Auf der Liste',shopChangeShort:'Menge anpassen',shopView:'Ansehen',shopEmpty:'Die Einkaufsliste ist leer',shopEmptyText:'Öffne ein Rezept und tippe oben auf „Einkaufsliste“.',showRecipes:'Rezepte ansehen',shopOpen:' offen',shopClear:'Leeren',shopClearSure:'Wirklich leeren?',shopCopied:'Liste kopiert',shopNoCopy:'Kopieren geht in dieser Ansicht nicht.',shopRemove:'Von der Liste nehmen',shopDeviceNote:'Die Liste ist nur auf diesem Gerät gespeichert. Geteilt wird, was noch nicht abgehakt ist.'},
+  shopping:'Einkaufsliste',shopTab:'Einkauf',shopAdd:'Auf die Einkaufsliste',shopOn:'Auf der Einkaufsliste',shopChange:'Menge auf der Einkaufsliste anpassen',shopAddShort:'Einkaufsliste',shopOnShort:'Auf der Liste',shopChangeShort:'Menge anpassen',shopView:'Ansehen',shopEmpty:'Die Einkaufsliste ist leer',shopEmptyText:'Öffne ein Rezept und tippe oben auf „Einkaufsliste“.',showRecipes:'Rezepte ansehen',shopOpen:' offen',shopClear:'Leeren',shopClearSure:'Wirklich leeren?',shopCopied:'Liste kopiert',shopNoCopy:'Kopieren geht in dieser Ansicht nicht.',shopRemove:'Von der Liste nehmen',shopDeviceNote:'Die Liste ist nur auf diesem Gerät gespeichert. Geteilt wird, was noch nicht abgehakt ist.',shopDoneHead:'Erledigt',shopAllDone:'Alles erledigt.',loginPreview:'Vorschau ohne Schlüssel: Mit beliebigem Namen und Passwort geht es weiter.'},
  en:{recipes:['recipe','recipes'],days:['day','days'],servings:['serving','servings'],steps:['step','steps'],variations:'variations',approx:'approx. ',min:' min',hr:' h',
   favOn:'Remove from favorites',favOff:'Save as favorite',
   noFavs:'No favorites yet',noFavsText:'Tap the heart on a recipe and it will show up here.',emptyCat:'Nothing in ',emptyCatText:'As soon as a recipe is in this category, it will show up here.',nothing:'Nothing found',nothingText:'Try a different ingredient, category or cuisine.',addRecipe:'Add recipe',showAll:'Show all recipes',
@@ -665,9 +759,9 @@ const STR={
   loginTitle:'Sign in',loginSub:'Konstantin’s recipes are private. Sign in with your name and password.',loginName:'Name',loginPass:'Password',loginGo:'Sign in',loginBusy:'Checking …',loginBad:'Name or password is wrong.',loginOld:'This browser is too old to sign in. Please update it.',loginAs:'Signed in as ',logout:'Sign out',
   filter:'Filters',filterReset:'Reset',share:'Share recipe',shareShort:'Share',print:'Print',linkCopied:'Link copied',linkManual:'Link to copy:',printOff:'Printing is not available in this view.',openSite:'Open the recipe on the website',
   timerStart:'Start timer: ',timerStop:'Stop timer',timerDone:'Done',timerOpen:'Jump to step',timers:'Running timers',stepN:'Step ',
-  speak:'Read steps aloud',tapHint:'Tap right for next, left for back.',jumpStep:'Go to step ',
+  speak:'Read steps aloud',tapHint:'Tap right for next, left for back.',swipeHint:'Tap right for next and left for back, or swipe sideways.',jumpStep:'Go to step ',
   mine:'For me',cookedBtn:'Cooked today',cookedNone:'Not cooked yet',cookedN:'× cooked',cookedLast:'last on ',cookedToast:'Marked as cooked',undo:'Undo',myNote:'My note',myNotePh:'What you would do differently next time',mineHint:'Your mark and note are only saved on this device.',
-  shopping:'Shopping list',shopTab:'Shopping',shopAdd:'Add to shopping list',shopOn:'On the shopping list',shopChange:'Update amount on the shopping list',shopAddShort:'Shopping list',shopOnShort:'On the list',shopChangeShort:'Update amount',shopView:'View',shopEmpty:'Your shopping list is empty',shopEmptyText:'Open a recipe and tap “Shopping list” at the top.',showRecipes:'Browse recipes',shopOpen:' to get',shopClear:'Clear',shopClearSure:'Really clear?',shopCopied:'List copied',shopNoCopy:'Copying is not available in this view.',shopRemove:'Remove from list',shopDeviceNote:'The list is only saved on this device. Sharing sends whatever is not ticked off yet.'}
+  shopping:'Shopping list',shopTab:'Shopping',shopAdd:'Add to shopping list',shopOn:'On the shopping list',shopChange:'Update amount on the shopping list',shopAddShort:'Shopping list',shopOnShort:'On the list',shopChangeShort:'Update amount',shopView:'View',shopEmpty:'Your shopping list is empty',shopEmptyText:'Open a recipe and tap “Shopping list” at the top.',showRecipes:'Browse recipes',shopOpen:' to get',shopClear:'Clear',shopClearSure:'Really clear?',shopCopied:'List copied',shopNoCopy:'Copying is not available in this view.',shopRemove:'Remove from list',shopDeviceNote:'The list is only saved on this device. Sharing sends whatever is not ticked off yet.',shopDoneHead:'Completed',shopAllDone:'All done.',loginPreview:'Preview without keys: any name and password will let you in.'}
 };
 let lang='de';
 try{const s=localStorage.getItem('pinch-lang');lang=s==='de'||s==='en'?s:(/^de\b/i.test(navigator.language||'de')?'de':'en');}catch{}
@@ -852,7 +946,7 @@ function updateNav(){
 // Zustand der Leiste: durchsichtig über dem Rezeptfoto (schmale Ansicht), sonst Milchglas; Linie, Titel und Zusatzknöpfe erst beim Scrollen.
 function updateBar(){
  const nav=$('#nav'),hero=document.querySelector('.hero'),title=document.querySelector('.d-info h1');
- const overHero=!!activeRecipe&&!!hero&&matchMedia('(max-width:759px)').matches&&hero.getBoundingClientRect().bottom>72;
+ const overHero=!!activeRecipe&&!!hero&&hero.getBoundingClientRect().bottom>72;
  nav.classList.toggle('glass',!overHero);
  nav.classList.toggle('scrolled',activeRecipe?!!title&&title.getBoundingClientRect().bottom<64:window.scrollY>160);
 }
@@ -927,9 +1021,9 @@ function detail(r,reset=true){
  app.innerHTML='<article class="detail">'
   +'<div class="hero'+(photo?'':' blank')+'">'+(photo?'<img '+pic(photo,thumb(photo))+' alt="'+esc(rName(r))+'">':catIcon(r.category,64,1.3))
   +'</div>'
-  +'<div class="sheet"><div class="d-info"><p class="eyebrow">'+esc(catName(r.category))+(r.cuisine?' · '+esc(cuisineName(r.cuisine)):'')+'</p><h1>'+esc(rName(r))+'</h1><div class="facts">'
+  +'<div class="sheet"><div class="d-info"><p class="eyebrow">'+esc(catName(r.category))+(r.cuisine?' · '+esc(cuisineName(r.cuisine)):'')+'</p><h1>'+esc(rName(r))+'</h1><p class="d-tag">'+esc(rTag(r))+'</p><div class="facts">'
   +(act?'<span>'+icon('clock',16)+esc(fmtTime(act)+tx('active'))+'</span><span>'+icon('hourglass',16)+esc(t+tx('total'))+'</span>':t?'<span>'+icon('clock',16)+esc(t)+'</span>':'')+'<span>'+icon('list',16)+nOf(v.steps.length,'steps')+'</span>'+(r.variants.length>1?'<span>'+icon('layers',16)+r.variants.length+' '+tx('variations')+'</span>':'')
-  +'</div><p class="d-tag">'+esc(rTag(r))+'</p>'+(marks.length?'<p class="d-traits">'+marks.map(m=>'<span class="trait">'+icon(TRAIT_ICON[m],14,2)+esc(traitName(m))+'</span>').join('')+'</p>':'')+'<div class="d-row"><button class="btn primary d-cook" data-cook>'+tx('startCook')+' '+icon('right',18)+'</button><button class="btn ghost small" data-share>'+icon('share',18)+tx('shareShort')+'</button><button class="btn ghost small" data-print>'+icon('printer',18)+tx('print')+'</button>'+shopButton(r)+'</div></div>'
+  +'</div>'+(marks.length?'<p class="d-traits">'+marks.map(m=>'<span class="trait">'+icon(TRAIT_ICON[m],14,2)+esc(traitName(m))+'</span>').join('')+'</p>':'')+'<div class="d-row"><button class="btn primary d-cook" data-cook>'+tx('startCook')+' '+icon('right',18)+'</button><button class="btn ghost small" data-share>'+icon('share',18)+tx('shareShort')+'</button><button class="btn ghost small" data-print>'+icon('printer',18)+tx('print')+'</button>'+shopButton(r)+'</div></div>'
   +'<div class="ings-col"><section class="ings"><div class="ings-head"><h2>'+tx('ingredients')+'</h2><div class="stepper" role="group" aria-label="'+tx('servingsLabel')+'"><button id="minus" aria-label="'+tx('less')+'" '+(portions<=1?'disabled':'')+'>−</button><input id="portions" type="number" inputmode="numeric" min="1" max="100" step="1" aria-label="'+tx('wanted')+'" value="'+portions+'"><button id="plus" aria-label="'+tx('more')+'" '+(portions>=100?'disabled':'')+'>+</button></div></div>'
   +(r.variants.length>1?'<div class="seg" role="group" aria-label="'+tx('chooseVariant')+'">'+r.variants.map((x,i)=>'<button data-variant="'+i+'" aria-pressed="'+(i===variantIndex)+'">'+esc(vText(r,i).name)+'</button>').join('')+'</div>':'')
   +'<p class="basis">'+nOf(portions,'servings')+' · '+tx('recipeFor')+(v.approx?tx('approx'):'')+v.portions+(exact?'':tx('scaled'))+'</p>'
@@ -954,6 +1048,22 @@ function setPortions(n,focus=true){
 
 // ---------- Kochmodus: alle Schritte als Liste, der aktuelle hervorgehoben ----------
 const cooking=$('#cooking');
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// In Formular und Zugängen nur den inneren Bereich scrollen, nie das Blatt selbst
+function scrollInside(el){
+ const box=el&&el.closest('.ed-body');
+ if(!box)return;
+ box.scrollTo({top:box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-16,behavior:still()?'auto':'smooth'});
+}
+// Blätter (Kochmodus, Formular, Zugänge) fahren beim Schließen nach unten weg; ohne Bewegung sofort.
+function closeSheet(d,now){
+ if(!d.open)return;
+ if(now||still()){d.classList.remove('leaving');d.close();return;}
+ if(d.classList.contains('leaving'))return;
+ d.classList.add('leaving');
+ setTimeout(()=>{d.classList.remove('leaving');if(d.open)d.close();},280);
+}
+cooking.addEventListener('cancel',e=>{e.preventDefault();closeSheet(cooking);});
 // Der Bildschirm bleibt an, solange der Kochmodus offen ist oder ein Timer läuft. Das System gibt die Sperre frei,
 // sobald die Seite in den Hintergrund geht; beim Zurückkommen wird sie neu angefordert.
 let wake=null,wakeBusy=false;
@@ -968,25 +1078,26 @@ async function syncWake(){
 }
 cooking.addEventListener('close',syncWake);
 document.addEventListener('visibilitychange',()=>{syncWake();if(document.visibilityState==='visible')timerTick();});
-function closeCook(){if(cooking.open)cooking.close();}
+function closeCook(now){closeSheet(cooking,now);}
 function openCook(){
  const r=activeRecipe,v=r.variants[variantIndex],f=portions/v.portions,vx=vText(r,variantIndex);
  const label=g=>vx.ingredients[v.ingredients.indexOf(g)];
  cookStep=0;
+ if(cooking.open){cooking.classList.remove('leaving');cooking.close();}
  const qty=g=>g.amount===null?'':quantity(g.amount,g.max,g.unit,g.name,f);
  const tkey=(i,secs)=>[r.id,variantIndex,i,secs].join('|');
  const chips=i=>{
   const used=stepUses(v,i).map(n=>v.ingredients[n]).filter(Boolean);
   return used.length?'<span class="uses">'+used.map(g=>{const [main,...rest]=label(g).split(' · ');return '<span class="use">'+(qty(g)?'<b>'+esc(qty(g))+(g.unit?'':'×')+'</b> ':'')+esc(main)+(rest.join(' ').includes('optional')?' (optional)':'')+'</span>';}).join('')+'</span>':'';
  };
- $('#cook-content').innerHTML='<div class="cook"><div class="cook-top"><button id="close-cook" class="icon-btn" aria-label="'+tx('closeCook')+'">'+icon('x',20)+'</button><span class="cook-title">'+esc(rName(r))+'</span>'+(canSpeak?'<button id="cook-speak" class="icon-btn" aria-pressed="'+speakOn+'" aria-label="'+tx('speak')+'">'+icon('speaker',19,2)+'</button>':'<span></span>')+'<span class="cook-count" id="cook-count" aria-live="polite"></span></div><div class="cook-prog"><div id="cook-bar"></div></div>'
+ $('#cook-content').innerHTML='<div class="cook"><div class="cook-top"><button id="close-cook" class="icon-btn" aria-label="'+tx('closeCook')+'">'+icon('x',20)+'</button><span class="cook-title">'+esc(rName(r))+'</span>'+(canSpeak?'<button id="cook-speak" class="icon-btn" aria-pressed="'+speakOn+'" aria-label="'+tx('speak')+'">'+icon('speaker',19,2)+'</button>':'<span></span>')+'<span class="cook-count" id="cook-count" aria-live="polite"></span></div><div class="cook-prog" id="cook-prog" aria-hidden="true">'+vx.steps.map(()=>'<i></i>').join('')+'</div>'
   +'<div class="seg cook-tabs" role="group" aria-label="'+tx('view')+'"><button data-cooktab="steps" aria-pressed="true">'+tx('stepsTab')+'</button><button data-cooktab="ings" aria-pressed="false">'+tx('ingredients')+' · '+nOf(portions,'servings')+'</button></div>'
   +'<ol class="cook-list" id="cook-list">'+vx.steps.map((s,i)=>{
    const text=adjustStep(s,r,v),times=durations(text);
-   return '<li><div class="cook-step"><button class="n" data-step="'+i+'" aria-label="'+tx('jumpStep')+(i+1)+'"></button><span class="b"><span class="t">'+esc(text)+'</span>'+chips(i)+'</span></div>'
+   return '<li><div class="cook-step'+(text.length>200?' long':'')+'"><button class="n" data-step="'+i+'" aria-label="'+tx('jumpStep')+(i+1)+'"></button><span class="b"><span class="t">'+esc(text)+'</span>'+chips(i)+'</span></div>'
     +(times.length?'<div class="step-timers">'+times.map(secs=>'<button class="tbtn" data-timer="'+esc(tkey(i,secs))+'" data-secs="'+secs+'" data-step-n="'+i+'">'+icon('clock',16,2)+'<span></span></button>').join('')+'</div>':'')+'</li>';
   }).join('')+'</ol>'
-  +'<p class="cook-hint" id="cook-hint"'+(tapHint?'':' hidden')+'>'+tx('tapHint')+'</p>'
+  +'<p class="cook-hint" id="cook-hint"'+(tapHint?'':' hidden')+'>'+tx(matchMedia('(pointer:coarse)').matches?'swipeHint':'tapHint')+'</p>'
   +'<div class="cook-ings" id="cook-ings" hidden><h3 class="cook-ings-h">'+tx('ingredients')+' · '+nOf(portions,'servings')+'</h3>'+v.ingredients.map(g=>'<div class="cook-ing"><span class="ing-name">'+ingredientName(label(g))+'</span><span class="amount">'+(qty(g)?esc(qty(g)):tx('asNeeded'))+'</span></div>').join('')+'</div>'
   +'<div class="cook-timers" id="cook-timers" role="group" aria-label="'+tx('timers')+'"></div>'
   +'<div class="cook-controls"><button class="btn ghost" id="prev-step">'+icon('left',18)+' '+tx('back')+'</button><button class="btn primary" id="next-step"></button></div></div>';
@@ -1005,10 +1116,10 @@ function cookUpdate(scroll=true){
   el.querySelector('.n').innerHTML=i<cookStep?icon('check',16,2.6):String(i+1);
  });
  $('#cook-count').textContent=(cookStep+1)+' / '+n;
- $('#cook-bar').style.width=((cookStep+1)/n*100)+'%';
+ document.querySelectorAll('#cook-prog i').forEach((el,i)=>el.classList.toggle('on',i<=cookStep));
  $('#prev-step').disabled=cookStep===0;
  $('#next-step').innerHTML=last?tx('done'):tx('next')+' '+icon('right',18);
- if(scroll){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;steps[cookStep].scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});}
+ if(scroll)steps[cookStep].scrollIntoView({block:'center',behavior:still()?'auto':'smooth'});
 }
 function cookGo(to){
  const n=activeRecipe.variants[variantIndex].steps.length;
@@ -1052,6 +1163,18 @@ function tapHintOff(){
  const el=$('#cook-hint');
  if(el)el.hidden=true;
 }
+// Wischen über die Schritte: nach links weiter, nach rechts zurück (wie Seiten in einer App)
+let swipe=null,swiped=0;
+cooking.addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length===1&&e.target.closest('#cook-list')?{x:t.clientX,y:t.clientY}:null;},{passive:true});
+cooking.addEventListener('touchend',e=>{
+ if(!swipe||!activeRecipe)return;
+ const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y,n=activeRecipe.variants[variantIndex].steps.length;
+ swipe=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ swiped=Date.now();
+ if(dx<0){if(cookStep<n-1)cookGo(cookStep+1);}else if(cookStep>0)cookGo(cookStep-1);
+ tapHintOff();
+},{passive:true});
 cooking.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();cookGo(cookStep+1);}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();cookGo(cookStep-1);}});
 
 // ---------- Timer: Zeitangaben in den Schritten lassen sich im Kochmodus als Timer starten ----------
@@ -1212,28 +1335,36 @@ function shopButton(r){
  const it=shopItem(r,variantIndex),same=!!it&&it.p===portions;
  return '<button class="btn ghost small shop-add" data-shop-add aria-pressed="'+same+'" aria-label="'+tx(same?'shopOn':it?'shopChange':'shopAdd')+'">'+icon(same?'check':'basket',18,same?2.4:2)+tx(same?'shopOnShort':it?'shopChangeShort':'shopAddShort')+'</button>';
 }
+// Wie Erinnerungen: offene Zutaten oben, Abgehaktes rutscht nach kurzer Zeit in „Erledigt“ darunter.
+function shopRow(l,many){return '<label class="ing"><input type="checkbox" data-shop-done="'+esc(l.id)+'"'+(shop.done.includes(l.id)?' checked':'')+'><span class="ing-name">'+esc(l.name)+(many?'<small>'+esc(l.from.join(' · '))+'</small>':'')+'</span><span class="amount">'+esc(l.qty)+'</span></label>';}
+function shopItemsHtml(){
+ const lines=shopLines(),many=shopValid().length>1,open=lines.filter(l=>!shop.done.includes(l.id)),done=lines.filter(l=>shop.done.includes(l.id));
+ return '<div class="group" id="shop-list">'+(open.length?open.map(l=>shopRow(l,many)).join(''):'<p class="shop-all">'+icon('check',18,2.4)+tx('shopAllDone')+'</p>')+'</div>'
+  +(done.length?'<h3 class="group-h">'+tx('shopDoneHead')+'<span class="count">'+done.length+'</span></h3><div class="group done">'+done.map(l=>shopRow(l,many)).join('')+'</div>':'')
+  +'<p class="fine">'+tx('shopDeviceNote')+'</p>';
+}
+const shopSub=()=>'<b>'+shopLines().filter(l=>!shop.done.includes(l.id)).length+'</b>'+esc(tx('shopOpen'))+' · '+nOf(shopValid().length,'recipes');
 function shopping(){
  activeRecipe=null;updateNav();
- const items=shopValid(),lines=shopLines(),many=items.length>1;
+ const items=shopValid(),lines=shopLines();
  shop.done=shop.done.filter(id=>lines.some(l=>l.id===id));
- const open=lines.filter(l=>!shop.done.includes(l.id)).length;
- app.innerHTML='<div class="wrap shop"><div class="shop-head"><h1>'+tx('shopping')+'</h1>'
+ app.innerHTML='<div class="wrap shop"><div class="shop-head"><div><h1>'+tx('shopping')+'</h1>'+(items.length?'<p class="shop-sub" id="shop-open" aria-live="polite">'+shopSub()+'</p>':'')+'</div>'
   +(items.length?'<div class="shop-actions"><button class="btn ghost small" data-shop-share>'+icon('share',18)+tx('shareShort')+'</button><button class="btn ghost small" id="shop-clear">'+tx('shopClear')+'</button></div>':'')+'</div>'
-  +(items.length?'<div class="shop-cols"><section class="shop-recipes"><div class="sec-head"><h2>'+tx('recipesTitle')+'</h2><span class="count">'+nOf(items.length,'recipes')+'</span></div>'
+  +(items.length?'<div class="shop-cols"><section class="shop-items"><h2 class="group-h">'+tx('ingredients')+'</h2><div id="shop-items">'+shopItemsHtml()+'</div></section>'
+   +'<section class="shop-recipes"><h2 class="group-h">'+tx('recipesTitle')+'</h2><div class="group">'
    +items.map(it=>{
     const r=recipes.find(x=>x.id===it.id),n=shop.items.indexOf(it),photo=r.variants[it.vi].photo||r.photo;
-    return '<div class="shop-r"><a class="shop-r-main" href="#'+r.id+'" data-go="'+r.id+'"><span class="shop-r-img">'+(photo?'<img '+pic(thumb(photo))+' alt="" loading="lazy">':catIcon(r.category,22,1.6))+'</span><span class="shop-r-name">'+esc(rName(r))+(r.variants.length>1?'<small>'+esc(vText(r,it.vi).name)+'</small>':'')+'</span></a>'
+    return '<div class="shop-r"><a class="shop-r-main" href="#'+r.id+'" data-go="'+r.id+'"><span class="shop-r-img">'+(photo?'<img '+pic(thumb(photo))+' alt="" loading="lazy">':catIcon(r.category,22,1.6))+'</span><span class="shop-r-name">'+esc(rName(r))+'<small>'+(r.variants.length>1?esc(vText(r,it.vi).name)+' · ':'')+nOf(it.p,'servings')+'</small></span></a>'
      +'<div class="stepper" role="group" aria-label="'+tx('servingsLabel')+'"><button data-shop-less="'+n+'" aria-label="'+tx('less')+'"'+(it.p<=1?' disabled':'')+'>−</button><span class="stepper-n">'+it.p+'</span><button data-shop-more="'+n+'" aria-label="'+tx('more')+'"'+(it.p>=100?' disabled':'')+'>+</button></div>'
      +'<button class="icon-btn shop-x" data-shop-remove="'+n+'" aria-label="'+tx('shopRemove')+'">'+icon('x',17,2.4)+'</button></div>';
    }).join('')
-   +'</section><section class="shop-items"><div class="sec-head"><h2>'+tx('ingredients')+'</h2><span class="count" id="shop-open" aria-live="polite">'+open+tx('shopOpen')+'</span></div><div id="shop-list">'
-   +lines.map(l=>'<label class="ing"><input type="checkbox" data-shop-done="'+esc(l.id)+'"'+(shop.done.includes(l.id)?' checked':'')+'><span class="ing-name">'+esc(l.name)+(many?'<small>'+esc(l.from.join(' · '))+'</small>':'')+'</span><span class="amount">'+esc(l.qty)+'</span></label>').join('')
-   +'</div><p class="fine">'+tx('shopDeviceNote')+'</p></section></div>'
+   +'</div></section></div>'
    :'<div class="empty"><h3>'+tx('shopEmpty')+'</h3><p>'+tx('shopEmptyText')+'</p><button class="btn primary" data-tab="home">'+tx('showRecipes')+'</button></div>')
   +acctHtml()+'</div>';
  keepShop();updateBar();
 }
 const home=()=>shopOpen?shopping():library();
+let shopTimer=0;
 document.addEventListener('change',e=>{
  const box=e.target.closest&&e.target.closest('[data-shop-done]');
  if(!box)return;
@@ -1241,7 +1372,10 @@ document.addEventListener('change',e=>{
  shop.done=box.checked?[...new Set([...shop.done,id])]:shop.done.filter(x=>x!==id);
  keepShop();
  const left=$('#shop-open');
- if(left)left.textContent=document.querySelectorAll('[data-shop-done]:not(:checked)').length+tx('shopOpen');
+ if(left)left.innerHTML=shopSub();
+ const row=box.closest('.ing');row.classList.toggle('ticking',box.checked!==!!row.closest('.done'));
+ clearTimeout(shopTimer);
+ shopTimer=setTimeout(()=>{const el=$('#shop-items');if(el)el.innerHTML=shopItemsHtml();},still()?0:800);
 });
 async function shareShop(){
  const text=shopLines().filter(l=>!shop.done.includes(l.id)).map(l=>(l.qty?l.qty+' ':'')+l.name).join('\n');
@@ -1312,11 +1446,34 @@ function printRecipe(){
 
 // ---------- Navigation ----------
 // Läuft über den Seitenzustand; der Hash dient nur als Einstieg (z. B. …#udon).
+// Übergang: Das Foto der Karte wächst in das randlose Foto des Rezepts und beim Zurückgehen wieder in seine Karte
+// (View Transitions, wo der Browser sie kann und Bewegung erwünscht ist). Die Übersicht merkt sich, wie weit sie gescrollt war.
+const PHOTO='pinch-photo';
+let homeScroll=0,navSeq=0,shown=0;
+const cardPhoto=id=>{const link=[...document.querySelectorAll('.card-link')].find(a=>a.dataset.go===id);return link?link.querySelector('img'):null;};
 function navigate(id){
- const r=recipes.find(x=>x.id===id);
- closeCook();
- if(r)detail(r);else home();
- window.scrollTo(0,0);updateBar();
+ const r=recipes.find(x=>x.id===id)||null,from=activeRecipe,seq=++navSeq;
+ if(!from&&!shopOpen&&document.querySelector('.home'))homeScroll=window.scrollY;
+ const show=()=>{
+  closeCook(true);
+  if(r)detail(r);else home();
+  window.scrollTo(0,!r&&from&&!shopOpen?homeScroll:0);updateBar();
+ };
+ const old=from?document.querySelector('.hero img'):r?cardPhoto(r.id):null;
+ if(!document.startViewTransition||still()||document.visibilityState!=='visible'||!app.firstElementChild||document.body.classList.contains('locked')){show();return;}
+ activeRecipe=r;   // sofort setzen: die Website liest es gleich nach dem Aufruf für die Adresse
+ if(old)old.style.viewTransitionName=PHOTO;
+ const t=document.startViewTransition(()=>{
+  if(old)old.style.viewTransitionName='';
+  if(seq!==navSeq)return;   // inzwischen schon weiter navigiert: nur der letzte Aufruf zählt
+  shown=seq;show();
+  const now=r?document.querySelector('.hero img'):from?cardPhoto(from.id):null;
+  if(old&&now)now.style.viewTransitionName=PHOTO;
+ });
+ t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});
+ // Zeichnet der Browser gerade nicht (Tab im Hintergrund), käme der Wechsel nie an: dann ohne Übergang umschalten
+ setTimeout(()=>{if(seq!==navSeq||shown===seq)return;navSeq++;if(old)old.style.viewTransitionName='';try{t.skipTransition();}catch{}show();},700);
+ t.finished.catch(()=>{}).finally(()=>document.querySelectorAll('img').forEach(img=>{if(img.style.viewTransitionName)img.style.viewTransitionName='';}));
 }
 document.addEventListener('click',e=>{
  const hit=s=>e.target.closest(s);
@@ -1361,6 +1518,7 @@ document.addEventListener('click',e=>{
  // Große Tippflächen im Kochmodus: rechte Hälfte der Schrittliste = weiter, linke = zurück (Knöpfe ausgenommen)
  const zone=hit('#cook-list');
  if(zone&&!hit('button')){
+  if(Date.now()-swiped<500)return;
   const box=zone.getBoundingClientRect(),n=activeRecipe.variants[variantIndex].steps.length;
   if(e.clientX>box.left+box.width/2){if(cookStep<n-1)cookGo(cookStep+1);}else if(cookStep>0)cookGo(cookStep-1);
   tapHintOff();return;
@@ -1456,6 +1614,21 @@ async function lockStart(go){
   session=entered;enterSite();
  });
 }
+// Vorschau des Anmeldebildschirms ohne Schlüssel (test.html?login): jeder Name mit Passwort öffnet die Seite.
+function loginPreview(go){
+ lockGo=go;document.body.classList.add('locked');
+ const note=$('#login-note'),go2=$('#login-go'),msg=$('#login-msg');
+ note.dataset.i18n='loginPreview';note.textContent=tx('loginPreview');
+ $('#login').hidden=false;
+ $('#login-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(go2.disabled)return;
+  const name=$('#login-name').value.trim();
+  if(!name||!$('#login-pass').value){msg.textContent=tx('loginBad');return;}
+  go2.disabled=true;go2.textContent=tx('loginBusy');msg.textContent='';
+  setTimeout(()=>{session={name};go2.disabled=false;go2.textContent=tx('loginGo');enterSite();},700);
+ });
+}
 function logout(){
  try{localStorage.removeItem('pinch-session');}catch{}
  try{sessionStorage.setItem('pinch-quiet','1');}catch{}
@@ -1507,7 +1680,9 @@ let start=store.get('pinch-go');
 store.del('pinch-go');
 if(start===null){try{start=decodeURIComponent(location.hash.slice(1)).split('/').pop();}catch{start='';}}
 applyLang();
-if(LOCK)lockStart(start);else navigate(start);
+let loginShow=false;
+try{loginShow=!LOCK&&new URLSearchParams(location.search).has('login');}catch{}
+if(LOCK)lockStart(start);else if(loginShow)loginPreview(start);else navigate(start);
 renderTimers();timerTick();
 
 // ---------- Zutaten pro Schritt: hinterlegt (uses) oder aus dem Text erkannt ----------
@@ -1642,7 +1817,8 @@ function openEditor(recipe,draft){
  showPhoto(photoData===undefined?(recipe&&recipe.photo?thumb(recipe.photo):''):photoData);
  $('#f-photo').value='';
  const del=$('#ed-delete');del.hidden=!recipe;del.textContent='Rezept löschen';del.dataset.armed='';
- $('#imp-text').value='';impStatus('');photoStatus('');
+ ['imp-text','imp-link','imp-video-link','imp-video-text'].forEach(k=>{$('#'+k).value='';});importSource('shot');impStatus('');photoStatus('');
+ document.querySelectorAll('#ed-form .filled').forEach(el=>el.classList.remove('filled'));
  edBusy(false);edStatus(draft?'Dein Entwurf ist wieder da – bitte noch einmal speichern.':'');
  renderParse();
  if(!editor.open)editor.showModal();
@@ -1702,7 +1878,7 @@ async function saveList(list,goId){
  // Gespeichert: die Ansicht lädt gleich neu; bis dahin zeigt sie schon den neuen Stand.
  store.del('pinch-draft');
  recipes=list;saved=saved.filter(id=>recipes.some(r=>r.id===id));
- refreshCount();edBusy(false);editor.close();navigate(goId||'');
+ refreshCount();edBusy(false);closeSheet(editor,true);navigate(goId||'');
 }
 $('#ed-form').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -1737,9 +1913,25 @@ function editorClick(hit){
  if(fresh){openEditor(null);return true;}
  const edit=hit('[data-edit]');
  if(edit){const r=recipes.find(x=>x.id===edit.dataset.edit);if(r)openEditor(r);return true;}
- if(hit('#ed-close')){editor.close();return true;}
+ if(hit('#ed-close')){closeSheet(editor);return true;}
  if(hit('#imp-stop')){if(importCtl)importCtl.abort();return true;}
+ const src=hit('[data-src]');
+ if(src){importSource(src.dataset.src);return true;}
+ if(hit('#imp-link-use')){
+  const link=$('#imp-link').value.trim();
+  if(!isLink(link))impStatus('Füge zuerst einen Link ein, der mit https:// beginnt.',true);
+  else{$('#f-source').value=link.slice(0,300);$('#f-source').classList.add('filled');impStatus('Als Quelle eingetragen. Wähle jetzt ein PDF oder Screenshots der Website, oder füge den Rezepttext unter „Text“ ein.');}
+  return true;
+ }
  if(hit('#imp-run')){
+  if(impSrc==='video'){
+   const text=$('#imp-video-text').value.trim(),link=$('#imp-video-link').value.trim();
+   if(link&&!isLink(link)){impStatus('Der Link zum Video muss mit https:// beginnen.',true);return true;}
+   if(link){$('#f-source').value=link.slice(0,300);$('#f-source').classList.add('filled');}
+   if(!text)impStatus('Füge zuerst die Beschreibung oder die Untertitel des Videos ein.',true);
+   else runImport('Material (Beschreibung oder Untertitel eines Kochvideos):\n'+text.slice(0,20000));
+   return true;
+  }
   const text=$('#imp-text').value.trim();
   if(!text)impStatus('Füge zuerst den Rezepttext ein.',true);
   else if(/^https?:\/\/\S+$/i.test(text)){$('#f-source').value=text.slice(0,300);impStatus(IMPORT_MSG.link,true);}
@@ -1825,10 +2017,22 @@ const IMPORT_MSG={
 };
 IMPORT_MSG.refused=IMPORT_MSG.empty_completion=IMPORT_MSG.invalid_json=IMPORT_MSG.none;
 const IMPORT_OFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
-const impStatus=(msg,err=false)=>{const p=$('#imp-status');p.textContent=msg||'';p.classList.toggle('err',!!err);};
+const impStatus=(msg,err=false,ok=false)=>{const p=$('#imp-status');p.textContent=msg||'';p.classList.toggle('err',!!err);p.classList.toggle('ok',!!ok);};
+const isLink=x=>/^https?:\/\/\S+\.\S+$/i.test(x);
+// Quelle des Rezepts: Foto, Link, Video oder Text; je Quelle eine kurze Anleitung
+let impSrc='shot';
+function importSource(src){
+ impSrc=src;
+ document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===src));
+ document.querySelectorAll('.imp-panel').forEach(el=>{el.hidden=el.dataset.panel!==src;});
+ $('#imp-go').hidden=src==='shot'||src==='link';
+ impStatus('');
+}
 function importBusy(on){
- $('#imp-run').disabled=on;$('#imp-shot').disabled=on;$('#imp-stop').hidden=!on;
- $('#imp-shot-label').classList.toggle('off',on);
+ $('#imp-run').disabled=on;$('#imp-shot').disabled=on;$('#imp-link-file').disabled=on;$('#imp-stop').hidden=!on;
+ $('#imp-shot-label').classList.toggle('off',on);$('#imp-link-label').classList.toggle('off',on);
+ document.querySelectorAll('[data-src]').forEach(b=>{b.disabled=on;});
+ if(on&&impSrc!=='shot'&&impSrc!=='link')$('#imp-go').hidden=false;
 }
 function applyImport(d,note=''){
  const text=x=>typeof x==='string'?x.trim():'';
@@ -1850,8 +2054,11 @@ function applyImport(d,note=''){
  $('#f-steps').value=list(d.steps).join('\n');
  $('#f-note').value=text(d.note);
  renderParse();
- impStatus('Erkannt. Bitte prüfen, bei Bedarf korrigieren und dann speichern.'+note);
- $('#f-name').scrollIntoView({block:'center'});
+ formFields.forEach(k=>{const el=$('#f-'+k);el.classList.toggle('filled',String(el.value).trim()!=='');});
+ const name=$('#f-name').value||'Rezept';
+ const ni=list(d.ingredients).length,ns=list(d.steps).length;
+ impStatus('Erkannt: '+name+' · '+plural(ni,'Zutat','Zutaten')+' · '+plural(ns,'Schritt','Schritte')+'. Blau hinterlegte Felder stammen aus der Vorlage. Prüfe sie, korrigiere bei Bedarf und speichere dann.'+note,false,true);
+ scrollInside($('#imp-status'));
 }
 async function runImport(material,images,note){
  if(!sampleApi||importCtl)return;
@@ -1867,9 +2074,9 @@ async function runImport(material,images,note){
   else if(IMPORT_OFF.includes(code)){sampleApi=null;$('#ed-import').hidden=true;edStatus(IMPORT_MSG.off,true);}
   else if(code==='images_unavailable'){sampleImages=null;setImportAccept();impStatus(IMPORT_MSG.images_unavailable,true);}
   else impStatus(IMPORT_MSG[code]||IMPORT_MSG.upstream_error,true);
- }finally{importCtl=null;importBusy(false);$('#imp-shot').value='';}
+ }finally{importCtl=null;importBusy(false);$('#imp-shot').value='';$('#imp-link-file').value='';}
 }
-const setImportAccept=()=>{$('#imp-shot').accept=[...(sampleImages?sampleImages.mediaTypes:[]),'application/pdf','.pdf'].join(',');};
+const setImportAccept=()=>{const types=[...(sampleImages?sampleImages.mediaTypes:[]),'application/pdf','.pdf'].join(',');$('#imp-shot').accept=types;$('#imp-link-file').accept=types;};
 // PDF: pdf.js wird erst geladen, wenn wirklich ein PDF gewählt wird. Erst Text auslesen; bei gescannten PDFs die Seiten als Bilder.
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 let pdfReady=null;
@@ -1945,7 +2152,7 @@ async function readPdf(file){
  }
  return {images,photo};
 }
-$('#imp-shot').addEventListener('change',async e=>{
+async function importFiles(e){
  const files=[...(e.target.files||[])];
  if(!files.length||importCtl)return;
  const pdf=files.find(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));
@@ -1966,14 +2173,20 @@ $('#imp-shot').addEventListener('change',async e=>{
  if(!images.length){impStatus(IMPORT_MSG.pdf,true);e.target.value='';return;}
  if(!sampleImages){impStatus(IMPORT_MSG.images_unavailable,true);e.target.value='';return;}
  runImport('Das Rezept steht in den beigefügten Bildern (Screenshots oder Fotos, gegebenenfalls mehrere Ausschnitte desselben Rezepts).',images.slice(0,sampleImages.maxCount));
-});
+}
+$('#imp-shot').addEventListener('change',importFiles);
+$('#imp-link-file').addEventListener('change',e=>{const link=$('#imp-link').value.trim();if(isLink(link)){$('#f-source').value=link.slice(0,300);$('#f-source').classList.add('filled');}importFiles(e);});
 editor.addEventListener('close',()=>{if(importCtl)importCtl.abort();});
+editor.addEventListener('cancel',e=>{e.preventDefault();closeSheet(editor);});
+// Was die Erkennung eingetragen hat, bleibt blau hinterlegt, bis man das Feld selbst anfasst
+['input','change'].forEach(type=>$('#ed-form').addEventListener(type,e=>{if(e.target.classList&&e.target.closest('.fld'))e.target.classList.remove('filled');}));
 
 // ---------- Zugänge: Namen und Passwörter für die Website (nur wer die Seite bearbeiten darf) ----------
 // Stehen in der Seite im Block access-data: Inhaltsschlüssel (key, frühere unter old) und je Zugang Name, Kennung, Salz,
 // Nutzerschlüssel offen (uk) und mit dem Passwort verschlossen (wrap). Passwörter selbst werden nicht gespeichert.
 // sync.py baut daraus das Schloss der Website und übernimmt den Block nie dorthin.
 const accessDlg=$('#access');
+accessDlg.addEventListener('cancel',e=>{e.preventDefault();closeSheet(accessDlg);});
 let acReset=null,acSure=null;   // acReset: Stelle des Zugangs, der ein neues Passwort bekommt; acSure: Stelle, deren Entfernen bestätigt werden muss
 const acStatus=(msg,err=false)=>{const p=$('#ac-status');p.textContent=msg||'';p.classList.toggle('err',!!err);};
 const acBusy=on=>{accessDlg.querySelectorAll('button:not(#ac-close),input').forEach(el=>{el.disabled=on;});};
@@ -2058,12 +2271,12 @@ $('#ac-form').addEventListener('submit',async e=>{
  store.set('pinch-access-new',JSON.stringify({name,pw}));
  acReset=acSure=null;$('#ac-name').value='';$('#ac-pass').value='';
  renderAccess();
- $('#ac-new').scrollIntoView({block:'nearest'});
+ scrollInside($('#ac-new'));
  if(!activeRecipe)home();
 });
 accessDlg.addEventListener('click',async e=>{
  const hit=s=>e.target.closest(s);
- if(hit('#ac-close')){accessDlg.close();return;}
+ if(hit('#ac-close')){closeSheet(accessDlg);return;}
  if(hit('#ac-suggest')){$('#ac-pass').value=suggestPass();acStatus('');return;}
  if(hit('#ac-cancel')){acReset=null;$('#ac-name').value='';$('#ac-pass').value='';acStatus('');renderAccess();return;}
  if(hit('#ac-done')){store.del('pinch-access-new');renderAccess();return;}
